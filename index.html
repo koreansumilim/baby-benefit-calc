@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F8F6">
+  <title>2027 육아·출산 지원금 계산기 | 아이맞이지원금·아동기본수당·육아휴직 급여 모의계산</title>
+  <meta name="description" content="2027년 출산·육아 지원금을 1분 만에 모의계산하세요. 첫만남이용권·부모급여·아동수당부터 2027년 개편 아이맞이지원금·아동기본수당, 육아휴직 급여·6+6 부모육아휴직제까지 최신 정부 기준으로 계산합니다.">
+  <meta name="keywords" content="2027 육아 지원금, 출산 지원금 계산기, 아이맞이지원금, 아동기본수당, 첫만남이용권, 부모급여, 아동수당, 육아휴직 급여, 6+6 부모육아휴직제, 출산 지원금 모의계산">
+  <meta name="author" content="육아지원금 계산기">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://koreansumilim.github.io/baby-benefit-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="2027 육아·출산 지원금 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 육아·출산 지원금 계산기 | 아이맞이지원금·아동기본수당·육아휴직 급여 모의계산">
+  <meta property="og:description" content="2027년 출산·육아 지원금을 1분 만에 모의계산하세요. 아이맞이지원금·아동기본수당·첫만남이용권·부모급여·아동수당·육아휴직 급여까지 최신 정부 기준으로 한 번에 계산해요.">
+  <meta property="og:url" content="https://koreansumilim.github.io/baby-benefit-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/baby-benefit-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 육아·출산 지원금 계산기 — 아이맞이지원금·아동기본수당·육아휴직 급여 모의계산">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 육아·출산 지원금 계산기">
+  <meta name="twitter:description" content="아이맞이지원금·아동기본수당·첫만남이용권·부모급여·아동수당·육아휴직 급여를 1분 만에 모의계산해 보세요.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/baby-benefit-calc/previews/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F6E58'/%3E%3Cpath d='M32 46V30' stroke='%23F2FBF7' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 32c0-8 6-13 14-13 0 8-5 14-14 13Z' fill='%23F2FBF7'/%3E%3Cpath d='M32 38c0-7-5-12-13-12 0 7 5 12 13 12Z' fill='%238FD6BC'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년에 태어나는 아이는 첫만남이용권·부모급여 대신 무엇을 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 1월 1일 이후 출생아부터 첫만남이용권·부모급여·아동수당이 아이맞이지원금과 아동기본수당으로 통합·개편됩니다. 아이맞이지원금은 기본지역 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원(우대지역 +500만 원)을 출생 후 1년간 분기별 4회 지급하고, 아동기본수당은 13세 미만 아동에게 기본지역 월 20만 원, 우대지역 월 30만 원을 지급합니다. 0~1세 가정양육 아동에게는 월 30만 원이 추가됩니다. 2027년 1~6월 출생아도 소급 적용되어 7월 이후 차액을 정산받습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 이전에 태어난 아이의 부모급여·아동수당은 그대로인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 2026년 12월 31일 이전 출생아는 기존 제도가 유지됩니다. 부모급여는 0세 월 100만 원, 1세 월 50만 원(만 2세 미만)이고, 아동수당은 2027년 만 10세 미만까지 월 10만 원(비수도권 10.5만 원, 인구감소지역 우대 11만 원·특별 12만 원)입니다. 아동수당 대상 연령은 2030년 만 13세 미만까지 매년 1세씩 확대됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "어린이집을 이용하면 부모급여가 줄어드나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "어린이집 이용 시 부모급여에서 영유아보육료를 뺀 차액을 현금으로 받습니다. 2026년 기준 0세(0~11개월)는 보육료 58.4만 원 차감 후 현금 41.6만 원, 1세(12~23개월)는 보육료 51.5만 원으로 부모급여 50만 원 전액이 차감되어 현금 차액이 없습니다. 2027년 개편 이후에는 어린이집을 이용하는 0~1세에게 가정보육 가산금(월 30만 원)이 지급되지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "아동기본수당과 아동수당은 몇 살까지 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 1월 1일 이후 출생아는 아동기본수당을 13세 생일이 도래하는 달의 전달까지(최대 156개월) 받습니다. 기존 출생아의 아동수당은 2026년 만 9세 미만, 2027년 만 10세 미만, 2028년 만 11세 미만, 2029년 만 12세 미만, 2030년부터 만 13세 미만까지 단계적으로 확대됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 육아휴직 급여는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년에도 육아휴직 급여 상한은 1~3개월 월 250만 원, 4~6개월 월 200만 원, 7개월째부터 월 160만 원(통상임금의 80%)이며 월 하한은 70만 원입니다. 사후지급금은 2025년 1월 1일부터 폐지되어 휴직 중 전액 지급됩니다. 고용보험법 시행령 제95조 기준입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "6+6 부모육아휴직제는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "자녀 출생 후 18개월 이내에 부모가 모두 육아휴직을 사용하면 부모 각각의 첫 6개월 급여 상한이 1·2개월 250만 원, 3개월 300만 원, 4개월 350만 원, 5개월 400만 원, 6개월 450만 원(하한 70만 원)으로 올라갑니다. 두 사람이 공통으로 사용한 기간만큼 특례가 적용되며, 7개월째부터는 일반 기준(통상임금의 80%, 160만 원 상한)으로 돌아갑니다. 고용보험법 시행령 제95조의3 기준입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "맞벌이인데 한 사람만 육아휴직을 쓰면 얼마를 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "부모 중 한 명만 육아휴직을 사용하면 6+6 부모육아휴직제 없이 일반 기준으로 1~3개월 월 250만 원, 4~6개월 월 200만 원, 7~12개월 월 160만 원 상한(하한 70만 원)이 적용됩니다. 통상임금이 상한보다 낮으면 통상임금(7개월 이후는 통상임금의 80%)만큼 지급됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "지자체 출산지원금도 계산에 포함되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "포함되지 않습니다. 이 계산기는 정부(보건복지부·고용노동부) 기준의 첫만남이용권·부모급여·아동수당·아이맞이지원금·아동기본수당·가정보육 가산금·육아휴직 급여만 계산합니다. 지자체별 출산축하금·육아수당은 지역마다 달라 거주지 주민센터나 복지로에서 확인하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 1~6월에 태어나는 아이는 어떻게 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 1~6월 출생아는 출생 월부터 기존 첫만남이용권·부모급여·아동수당을 우선 지급받고, 2027년 7월 이후 아이맞이지원금·아동기본수당 지급 시 상반기 기지급액을 차감한 차액을 일괄 정산받습니다. 최종 총액은 2027년 개편 기준과 같습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이 계산 결과만 믿어도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "본 계산기는 정부 공개 기준을 바탕으로 한 참고용 모의계산입니다. 지자체 추가 지원금, 고용보험 피보험단위기간 180일 이상 등 개인별 요건, 어린이집 입소 시기와 반 편성 등에 따라 실제 지급액이 달라질 수 있으니 복지로와 고용24에서 확인하세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 육아·출산 지원금 모의계산기",
+    "url": "https://koreansumilim.github.io/baby-benefit-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko",
+    "description": "2027년 개편 아이맞이지원금·아동기본수당과 첫만남이용권·부모급여·아동수당·육아휴직 급여를 한 번에 모의계산하는 무료 도구",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calc">계산기로 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="2027 육아·출산 지원금 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34"><rect width="48" height="48" rx="13" fill="#1F6E58"/><path d="M24 35V23" stroke="#F2FBF7" stroke-width="4" stroke-linecap="round"/><path d="M24 24.5c0-6.2 4.6-10 10.8-10 0 6.2-4 10.8-10.8 10Z" fill="#F2FBF7"/><path d="M24 29c0-5.4-3.8-9.2-10-9.2 0 5.4 3.8 9.2 10 9.2Z" fill="#8FD6BC"/></svg>
+        </span>
+        <span class="brand-text">육아지원금<span class="brand-text-light">계산기</span></span>
+      </a>
+      <nav class="site-nav" aria-label="페이지 바로가기">
+        <a href="#calc">계산기</a>
+        <a href="#guide">2027년 변화</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#sources">기준·출처</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">2027 육아·출산 지원금 모의계산</p>
+          <h1 id="hero-title">2027년에 태어나는 아이,<br><span class="highlight">정부 지원금<span class="highlight-underline" aria-hidden="true"></span></span> 얼마나 받을까?</h1>
+          <p class="hero-sub">첫만남이용권·부모급여부터 2027년 개편 <strong>아이맞이지원금·아동기본수당</strong>, 육아휴직 급여와 6+6 부모육아휴직제까지. 1분 입력으로 한 번에 계산해요.</p>
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2 3.5 4.8v4.6c0 4 2.8 7.2 6.5 8.6 3.7-1.4 6.5-4.6 6.5-8.6V4.8L10 2Z" fill="#E2F2EA" stroke="#1F6E58" stroke-width="1.5"/><path d="m6.8 10.2 2.1 2.1 4.2-4.4" fill="none" stroke="#1F6E58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>보건복지부 최신 기준 반영 <em>2026.12.3 개편안 포함</em></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#DDF1E9" stroke="#175342" stroke-width="1.5"/><path d="M10 5.5V10l3 1.8" fill="none" stroke="#175342" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>고용보험법 시행령 육아휴직 급여 <em>2026.9.18 시행</em></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="2" fill="#8FD6BC" stroke="#2C5D4B" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#2C5D4B" stroke-width="1.8"/></svg>
+              <span>무료 · 회원가입 없음 <em>입력한 정보는 저장되지 않아요</em></span>
+            </li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#calc">1분 만에 계산하기</a>
+            <a class="btn btn-ghost btn-lg" href="#guide">2027년 무엇이 바뀌나요?</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 460 400" role="img" aria-label="">
+            <defs>
+              <linearGradient id="g-card" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FCFEFD"/><stop offset="1" stop-color="#EAF4EF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="330" cy="86" r="64" fill="#8FD6BC" opacity=".55"/>
+            <circle cx="98" cy="322" r="78" fill="#CFE9DD" opacity=".8"/>
+            <path d="M44 128c38-42 88-42 118-12" fill="none" stroke="#B9D6C8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+            <g transform="rotate(-4 230 200)">
+              <rect x="92" y="112" width="282" height="212" rx="26" fill="url(#g-card)" stroke="#D2E4DC" stroke-width="2"/>
+              <rect x="120" y="140" width="92" height="14" rx="7" fill="#D2E4DC"/>
+              <rect x="120" y="170" width="196" height="26" rx="9" fill="#1F6E58" opacity=".92"/>
+              <rect x="120" y="214" width="140" height="12" rx="6" fill="#D2E4DC"/>
+              <rect x="120" y="238" width="168" height="12" rx="6" fill="#DFEBE5"/>
+              <rect x="120" y="276" width="66" height="26" rx="13" fill="#E2F2EA" stroke="#B5D6C7"/>
+              <rect x="194" y="276" width="66" height="26" rx="13" fill="#DDF1E9" stroke="#B5D9CB"/>
+              <circle cx="332" cy="172" r="28" fill="#F2FBF7" stroke="#C7DED4" stroke-width="2"/>
+              <path d="M332 186v-18" stroke="#1F6E58" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M332 171c0-6.5 4.8-10.5 11.2-10.5 0 6.5-4.2 11.2-11.2 10.5Z" fill="#2E7D62"/>
+              <path d="M332 178c0-5.6-4-9.6-10.4-9.6 0 5.6 4 9.6 10.4 9.6Z" fill="#8FD6BC" stroke="#3C8A72" stroke-width="1"/>
+            </g>
+            <g>
+              <rect x="232" y="42" width="190" height="46" rx="23" fill="#FCFEFD" stroke="#D2E4DC" stroke-width="2"/>
+              <circle cx="258" cy="65" r="11" fill="#DDF1E9"/>
+              <path d="M253 65h10M258 60v10" stroke="#175342" stroke-width="2" stroke-linecap="round"/>
+              <text x="278" y="61" font-family="'Noto Sans CJK KR','Pretendard',sans-serif" font-size="12" font-weight="700" fill="#4C665C">아이맞이지원금(첫째)</text>
+              <text x="278" y="78" font-family="'Noto Serif CJK KR',serif" font-size="16" font-weight="900" fill="#14231E">1,000만원</text>
+            </g>
+            <g>
+              <rect x="30" y="236" width="186" height="46" rx="23" fill="#FCFEFD" stroke="#D2E4DC" stroke-width="2"/>
+              <circle cx="56" cy="259" r="11" fill="#E2F2EA"/>
+              <path d="M51 259h10M56 254v10" stroke="#1F6E58" stroke-width="2" stroke-linecap="round"/>
+              <text x="76" y="255" font-family="'Noto Sans CJK KR','Pretendard',sans-serif" font-size="12" font-weight="700" fill="#4C665C">아동기본수당(기본)</text>
+              <text x="76" y="272" font-family="'Noto Serif CJK KR',serif" font-size="16" font-weight="900" fill="#14231E">월 20만원</text>
+            </g>
+            <g fill="#6FB89F">
+              <circle cx="70" cy="96" r="5"/><circle cx="84" cy="80" r="3"/><circle cx="406" cy="214" r="4"/><circle cx="418" cy="196" r="2.5"/><circle cx="52" cy="184" r="3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CALCULATOR ============================== -->
+    <section id="calc" class="calc-section" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">1분 모의계산</p>
+          <h2 id="calc-title">우리 아이 지원금, 지금 바로 계산해 보세요</h2>
+          <p class="section-desc">출산을 앞두고 있거나 만 8세 이하 자녀가 있다면 누구나 무료로 계산할 수 있어요. 값을 바꾸면 결과가 바로 업데이트돼요.</p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- ------------------------------ FORM ------------------------------ -->
+          <form id="calc-form" class="form-card" novalidate aria-label="지원금 모의계산 입력">
+            <fieldset class="form-step">
+              <legend><span class="step-num" aria-hidden="true">1</span>아이 정보</legend>
+
+              <div class="field">
+                <span class="field-label" id="label-order">자녀 순번</span>
+                <div class="segmented segmented-3" role="radiogroup" aria-labelledby="label-order">
+                  <label class="seg-option">
+                    <input type="radio" name="order" id="order-first" value="first" checked>
+                    <span class="seg-face">첫째</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="order" id="order-second" value="second">
+                    <span class="seg-face">둘째</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="order" id="order-third" value="third">
+                    <span class="seg-face">셋째 이상</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="label-status">아이 상태</span>
+                <div class="segmented segmented-2" role="radiogroup" aria-labelledby="label-status">
+                  <label class="seg-option">
+                    <input type="radio" name="status" id="status-prenatal" value="prenatal" checked>
+                    <span class="seg-face">출산 전 (출생 예정)</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="status" id="status-born" value="born">
+                    <span class="seg-face">이미 태어났어요</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field" id="due-wrap">
+                <label class="field-label" for="due-month">출생 예정 월</label>
+                <select id="due-month" class="select" aria-describedby="due-hint"></select>
+                <p class="field-hint" id="due-hint">2027년 1월 1일 이후 출생아부터 아이맞이지원금·아동기본수당으로 개편돼요.</p>
+              </div>
+
+              <div class="field" id="age-wrap" hidden>
+                <label class="field-label" for="age-months">현재 월령</label>
+                <select id="age-months" class="select" aria-describedby="age-hint"></select>
+                <p class="field-hint" id="age-hint">이미 지나간 기간의 지원금은 제외하고 지금부터 받을 수 있는 금액만 계산해요.</p>
+              </div>
+
+              <div class="field check-field" id="pending-wrap" hidden>
+                <label class="check-option" for="voucher-pending">
+                  <input type="checkbox" id="voucher-pending">
+                  <span class="check-face">
+                    <strong>출산 일시금을 아직 받지 않았어요</strong>
+                    <small>첫만남이용권(기존 출생아) 또는 아이맞이지원금(2027년 출생아)을 아직 받지 않았다면 체크해 주세요.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="region" id="label-region">거주 지역</label>
+                <select id="region" class="select" aria-describedby="region-hint"></select>
+                <p class="field-hint" id="region-hint">지역별 추가 지원은 달라요. 모르면 수도권(기본지역)으로 두세요.</p>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="label-care">어린이집 이용 여부</span>
+                <div class="segmented segmented-2" role="radiogroup" aria-labelledby="label-care">
+                  <label class="seg-option">
+                    <input type="radio" name="care" id="care-home" value="home" checked>
+                    <span class="seg-face">가정양육</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="care" id="care-daycare" value="daycare">
+                    <span class="seg-face">어린이집 이용</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step">
+              <legend><span class="step-num" aria-hidden="true">2</span>육아휴직 (선택)</legend>
+
+              <div class="field">
+                <span class="field-label" id="label-leave">육아휴직 사용 여부</span>
+                <div class="segmented segmented-3" role="radiogroup" aria-labelledby="label-leave">
+                  <label class="seg-option">
+                    <input type="radio" name="leave" id="leave-none" value="none" checked>
+                    <span class="seg-face">사용 안 함</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="leave" id="leave-single" value="single">
+                    <span class="seg-face">부모 중 한 명</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="leave" id="leave-both66" value="both66">
+                    <span class="seg-face">맞벌이 6+6</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="leave-single-fields" class="sub-fields" hidden>
+                <div class="field">
+                  <label class="field-label" for="wage">월 통상임금 (세전 월급)</label>
+                  <div class="input-unit">
+                    <input type="number" id="wage" class="input" inputmode="numeric" min="0" step="10000" value="3500000" aria-describedby="wage-hint">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="quick-chips" role="group" aria-label="통상임금 빠른 선택">
+                    <button type="button" class="chip" data-wage="3000000">300만</button>
+                    <button type="button" class="chip" data-wage="3500000">350만</button>
+                    <button type="button" class="chip" data-wage="4500000">450만</button>
+                    <button type="button" class="chip" data-wage="5000000">500만</button>
+                  </div>
+                  <p class="field-hint" id="wage-hint">휴직 시작일 기준 월 통상임금이에요. 상한액(1~3개월 250만 원)을 넘으면 상한액으로 계산돼요.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="leave-months">예상 휴직 개월 수</label>
+                  <select id="leave-months" class="select"></select>
+                </div>
+              </div>
+
+              <div id="leave-both-fields" class="sub-fields" hidden>
+                <div class="two-col">
+                  <div class="field">
+                    <label class="field-label" for="wage-a">부(첫 번째 사용자) 통상임금</label>
+                    <div class="input-unit">
+                      <input type="number" id="wage-a" class="input" inputmode="numeric" min="0" step="10000" value="4000000">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="months-a">부 휴직 개월 수</label>
+                    <select id="months-a" class="select"></select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="wage-b">모(두 번째 사용자) 통상임금</label>
+                    <div class="input-unit">
+                      <input type="number" id="wage-b" class="input" inputmode="numeric" min="0" step="10000" value="4000000">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="months-b">모 휴직 개월 수</label>
+                    <select id="months-b" class="select"></select>
+                  </div>
+                </div>
+                <p class="field-hint">6+6 부모육아휴직제: 자녀 출생 후 18개월 이내에 부모가 모두 육아휴직을 쓰면 부모 각각 첫 6개월 상한이 250 → 300 → 350 → 400 → 450만 원으로 올라가요. 두 사람이 공통으로 쓴 기간만큼만 특례가 적용돼요.</p>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" id="calc-submit" class="btn btn-primary btn-lg btn-block">결과 계산하기</button>
+              <button type="button" id="calc-reset" class="btn btn-ghost">초기화</button>
+            </div>
+          </form>
+
+          <!-- ------------------------------ RESULT ------------------------------ -->
+          <div id="result" class="result-column" aria-live="polite" aria-atomic="false">
+            <article class="result-card" id="result-card" data-regime="new">
+              <div class="result-head">
+                <div>
+                  <p class="result-eyebrow">모의계산 결과</p>
+                  <ul class="scenario-chips" id="result-scenario" aria-label="계산 조건"></ul>
+                </div>
+                <span class="basis-badge" id="result-basis-badge">2027년 1월 1일 이후 출생 · 개편 기준</span>
+              </div>
+
+              <p class="result-total-label" id="result-total-label">태어나서 만 13세까지 받는 예상 지원금</p>
+              <p class="result-total" aria-live="polite">
+                <span id="result-total" data-won="0">0</span><span class="unit">만원</span>
+              </p>
+              <p class="result-total-sub" id="result-total-sub">조건을 선택하면 결과가 바로 계산돼요.</p>
+
+              <div class="bucket-grid">
+                <div class="bucket" data-bucket="lumpSum">
+                  <p class="bucket-label">출산 일시금</p>
+                  <p class="bucket-value"><span id="result-lump" data-won="0">0</span><span class="unit">만원</span></p>
+                  <p class="bucket-sub" id="result-lump-sub">첫만남이용권 · 아이맞이지원금</p>
+                </div>
+                <div class="bucket" data-bucket="monthly">
+                  <p class="bucket-label">월 지원금 합산</p>
+                  <p class="bucket-value"><span id="result-monthly" data-won="0">0</span><span class="unit">만원</span></p>
+                  <p class="bucket-sub" id="result-monthly-sub">부모급여 · 아동수당</p>
+                </div>
+                <div class="bucket" data-bucket="leave">
+                  <p class="bucket-label">육아휴직 급여 총액</p>
+                  <p class="bucket-value"><span id="result-leave" data-won="0">0</span><span class="unit">만원</span></p>
+                  <p class="bucket-sub" id="result-leave-sub">사용 안 함</p>
+                </div>
+              </div>
+
+              <div class="cash-line" id="result-cash-line">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2.5" fill="#E2F2EA" stroke="#1F6E58" stroke-width="1.5"/><circle cx="10" cy="10" r="2.4" fill="#1F6E58"/></svg>
+                <span id="result-cash-text">현금 수령액 —</span>
+              </div>
+
+              <div id="result-notices" class="notice-list" hidden></div>
+
+              <h3 class="result-h3" id="items-title">항목별 내역</h3>
+              <div class="table-wrap">
+                <table class="data-table items-table" id="items-table" aria-labelledby="items-title">
+                  <thead>
+                    <tr>
+                      <th scope="col">항목</th>
+                      <th scope="col">지원 기준</th>
+                      <th scope="col">기간</th>
+                      <th scope="col" class="num">월·1회 금액</th>
+                      <th scope="col" class="num">총액</th>
+                    </tr>
+                  </thead>
+                  <tbody id="items-tbody"></tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row" colspan="4">합계</th>
+                      <td class="num" id="items-total" data-label="합계"><span data-won="0">0</span>만원</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <p class="table-note" id="items-note">금액은 만원 단위로 표시하며, 원 단위는 반올림했어요.</p>
+
+              <h3 class="result-h3" id="bands-title">기간별 월 지원금</h3>
+              <div class="table-wrap">
+                <table class="data-table bands-table" id="bands-table" aria-labelledby="bands-title">
+                  <thead>
+                    <tr>
+                      <th scope="col">연령 구간</th>
+                      <th scope="col">월 지원금 구성</th>
+                      <th scope="col" class="num">남은 개월</th>
+                      <th scope="col" class="num">월 합계</th>
+                      <th scope="col" class="num">총액</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bands-tbody"></tbody>
+                </table>
+              </div>
+
+              <div id="leave-block" hidden>
+                <h3 class="result-h3" id="leave-title">육아휴직 급여 월별 내역</h3>
+                <div class="table-wrap">
+                  <table class="data-table leave-table" id="leave-table" aria-labelledby="leave-title">
+                    <thead id="leave-thead"></thead>
+                    <tbody id="leave-tbody"></tbody>
+                    <tfoot id="leave-tfoot"></tfoot>
+                  </table>
+                </div>
+                <p class="table-note">고용보험법 시행령 제95조·제95조의3 기준 · 통상임금 상한 적용, 월 하한 70만 원 · 사후지급금 폐지(휴직 중 전액 지급)</p>
+              </div>
+
+              <div class="share-bar" role="group" aria-label="결과 공유하기">
+                <button type="button" class="btn btn-primary" id="copy-result">
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="7" y="3" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 17H5a2 2 0 0 1-2-2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  결과 복사
+                </button>
+                <button type="button" class="btn btn-soft" id="copy-link">
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8.5 11.5a4 4 0 0 0 5.7 0l2-2a4 4 0 0 0-5.7-5.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M11.5 8.5a4 4 0 0 0-5.7 0l-2 2a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  결과 링크 복사
+                </button>
+                <button type="button" class="btn btn-soft" id="share-native" hidden>공유하기</button>
+              </div>
+
+              <div class="disclaimer" id="disclaimer">
+                <p class="disclaimer-text">본 계산 결과는 최신 정부 공개 기준을 바탕으로 한 참고용 모의계산이며, 지자체별 추가 출산지원금이나 개별 고용보험 요건에 따라 실제 지급액과 다를 수 있습니다. 정확한 지급액은 복지로·고용24에서 확인하세요.</p>
+                <ul class="official-links">
+                  <li><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로</a></li>
+                  <li><a href="https://www.work24.go.kr" target="_blank" rel="noopener noreferrer">고용24</a></li>
+                  <li><a href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24</a></li>
+                  <li><a href="https://www.childcare.go.kr" target="_blank" rel="noopener noreferrer">아이사랑</a></li>
+                  <li><a href="https://www.voucher.go.kr" target="_blank" rel="noopener noreferrer">국민행복카드</a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GUIDE ============================== -->
+    <section id="guide" class="guide-section" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">2027년 한눈에 보기</p>
+          <h2 id="guide-title">2027년, 달라지는 육아·출산 지원금</h2>
+          <p class="section-desc">2027년 1월 1일 이후 출생아부터 양육지원급여가 크게 바뀌어요. 2026년 12월 31일 이전 출생아는 기존 제도를 그대로 이어받아요.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card guide-card-accent">
+            <span class="guide-tag">2027년 1월 1일 이후 출생아</span>
+            <h3>아이맞이지원금</h3>
+            <p class="guide-big">첫째 1,000만 · 둘째 1,200만 · 셋째 이상 1,500만 원</p>
+            <p>첫만남이용권과 부모급여를 합쳐 출생 후 1년간 분기별 4회 현금으로 지급해요. 지방 우대지역은 <strong>+500만 원</strong>.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-tag">2027년 1월 1일 이후 출생아</span>
+            <h3>아동기본수당</h3>
+            <p class="guide-big">기본 월 20만 · 우대 월 30만 원 (13세 미만)</p>
+            <p>절반은 현금, 절반은 지역사랑상품권 등으로 13세 생일 도래 달의 전달까지 지급해요. 0~1세 가정양육은 <strong>월 30만 원 추가</strong>.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-tag">2026년 12월 31일 이전 출생아</span>
+            <h3>첫만남이용권 · 부모급여 · 아동수당</h3>
+            <p class="guide-big">첫만남 200/300만 · 부모급여 0세 월 100만</p>
+            <p>기존 제도가 유지돼요. 아동수당은 2027년 만 10세 미만 → 2030년 만 13세 미만까지 매년 1세씩 대상이 넓어져요.</p>
+          </article>
+          <article class="guide-card guide-card-green">
+            <span class="guide-tag">2026~2027년 그대로</span>
+            <h3>육아휴직 급여 · 6+6 부모육아휴직제</h3>
+            <p class="guide-big">1~3개월 250만 · 4~6개월 200만 · 7개월~ 160만 원</p>
+            <p>월 하한 70만 원, 사후지급금은 폐지되어 휴직 중 전액 받아요. 부모가 함께 쓰는 6+6은 6개월차 상한이 <strong>450만 원</strong>까지 올라가요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <p class="section-eyebrow">자주 묻는 질문</p>
+          <h2 id="faq-title">맘들이 가장 많이 묻는 10가지</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>2027년에 태어나는 아이는 첫만남이용권·부모급여 대신 무엇을 받나요?</summary>
+            <div class="faq-answer">
+              <p>2027년 1월 1일 이후 출생아부터 첫만남이용권·부모급여·아동수당이 <strong>아이맞이지원금</strong>과 <strong>아동기본수당</strong>으로 통합·개편됩니다. 아이맞이지원금은 기본지역 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원(우대지역 +500만 원)을 출생 후 1년간 분기별 4회 지급해요. 아동기본수당은 13세 미만 아동에게 기본지역 월 20만 원, 우대지역 월 30만 원을 지급하고, 0~1세 가정양육 아동에게는 월 30만 원이 추가됩니다.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>2026년 이전에 태어난 아이의 부모급여·아동수당은 그대로인가요?</summary>
+            <div class="faq-answer">
+              <p>네. 2026년 12월 31일 이전 출생아는 기존 제도가 유지됩니다. 부모급여는 0세 월 100만 원, 1세 월 50만 원(만 2세 미만), 아동수당은 2027년 만 10세 미만까지 월 10만 원(비수도권 10.5만 원, 인구감소지역 우대 11만 원·특별 12만 원)이에요. 아동수당 대상 연령은 2030년 만 13세 미만까지 매년 1세씩 확대됩니다.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>어린이집을 이용하면 부모급여가 줄어드나요?</summary>
+            <div class="faq-answer">
+              <p>어린이집 이용 시 부모급여에서 영유아보육료를 뺀 차액을 현금으로 받습니다. 2026년 기준 0세(0~11개월)는 보육료 58.4만 원 차감 후 <strong>현금 41.6만 원</strong>, 1세(12~23개월)는 보육료 51.5만 원으로 부모급여 50만 원 전액이 차감되어 <strong>현금 차액이 없습니다</strong>. 2027년 개편 이후에는 어린이집을 이용하는 0~1세에게 가정보육 가산금(월 30만 원)이 지급되지 않아요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>아동기본수당과 아동수당은 몇 살까지 받나요?</summary>
+            <div class="faq-answer">
+              <p>2027년 1월 1일 이후 출생아는 아동기본수당을 <strong>13세 생일이 도래하는 달의 전달까지(최대 156개월)</strong> 받습니다. 기존 출생아의 아동수당은 2026년 만 9세 미만, 2027년 만 10세 미만, 2028년 만 11세 미만, 2029년 만 12세 미만, 2030년부터 만 13세 미만까지 단계적으로 확대됩니다.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>2027년 육아휴직 급여는 얼마인가요?</summary>
+            <div class="faq-answer">
+              <p>2027년에도 육아휴직 급여 상한은 1~3개월 월 250만 원, 4~6개월 월 200만 원, 7개월째부터 월 160만 원(통상임금의 80%)이며 월 하한은 70만 원입니다. 사후지급금은 2025년 1월 1일부터 폐지되어 휴직 중 전액 지급돼요. (고용보험법 시행령 제95조)</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>6+6 부모육아휴직제는 무엇인가요?</summary>
+            <div class="faq-answer">
+              <p>자녀 출생 후 18개월 이내에 부모가 모두 육아휴직을 사용하면 부모 각각의 첫 6개월 급여 상한이 1·2개월 250만 원, 3개월 300만 원, 4개월 350만 원, 5개월 400만 원, 6개월 450만 원(하한 70만 원)으로 올라갑니다. 두 사람이 공통으로 사용한 기간만큼 특례가 적용되고, 7개월째부터는 일반 기준(통상임금의 80%, 160만 원 상한)으로 돌아가요. (고용보험법 시행령 제95조의3)</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>맞벌이인데 한 사람만 육아휴직을 쓰면 얼마를 받나요?</summary>
+            <div class="faq-answer">
+              <p>부모 중 한 명만 육아휴직을 사용하면 6+6 부모육아휴직제 없이 일반 기준으로 1~3개월 월 250만 원, 4~6개월 월 200만 원, 7~12개월 월 160만 원 상한(하한 70만 원)이 적용됩니다. 통상임금이 상한보다 낮으면 통상임금(7개월 이후는 80%)만큼 지급돼요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>지자체 출산지원금도 계산에 포함되나요?</summary>
+            <div class="faq-answer">
+              <p>포함되지 않습니다. 이 계산기는 정부(보건복지부·고용노동부) 기준의 첫만남이용권·부모급여·아동수당·아이맞이지원금·아동기본수당·가정보육 가산금·육아휴직 급여만 계산해요. 지자체별 출산축하금·육아수당은 지역마다 달라 거주지 주민센터나 복지로에서 확인하세요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>2027년 1~6월에 태어나는 아이는 어떻게 받나요?</summary>
+            <div class="faq-answer">
+              <p>2027년 1~6월 출생아는 출생 월부터 기존 첫만남이용권·부모급여·아동수당을 우선 지급받고, 2027년 7월 이후 아이맞이지원금·아동기본수당 지급 시 상반기 기지급액을 차감한 차액을 일괄 정산받습니다. 최종 총액은 2027년 개편 기준과 같아요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>이 계산 결과만 믿어도 되나요?</summary>
+            <div class="faq-answer">
+              <p>본 계산기는 정부 공개 기준을 바탕으로 한 참고용 모의계산입니다. 지자체 추가 지원금, 고용보험 피보험단위기간 180일 이상 등 개인별 요건, 어린이집 입소 시기와 반 편성 등에 따라 실제 지급액이 달라질 수 있으니 복지로와 고용24에서 확인하세요.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SOURCES ============================== -->
+    <section id="sources" class="sources-section" aria-labelledby="sources-title">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <p class="section-eyebrow">기준·출처</p>
+          <h2 id="sources-title">이 계산기에 반영한 공식 기준</h2>
+          <p class="section-desc">기준일 <strong>2026년 12월 20일</strong> · 아래 보건복지부·고용노동부 공식 자료를 직접 확인해 반영했어요.</p>
+        </div>
+        <ul class="source-list">
+          <li>
+            <span class="source-org">보건복지부</span>
+            <div>
+              <p class="source-title">「2027년 양육지원급여 개편방안」 — 2027년 예산 153조 3,397억 원 확정 보도참고자료 (2026.12.3)</p>
+              <p class="source-desc">2026.12.2 국회 의결 · 2027년 1월 1일 이후 출생아부터 아이맞이지원금(첫째 1,000 / 둘째 1,200 / 셋째 이상 1,500만 원, 우대 +500만 원)·아동기본수당(기본 월 20 / 우대 월 30만 원, 0~1세 가정보육 가산금 월 30만 원) · 2027년 1~6월 출생아 소급 정산</p>
+              <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492776" target="_blank" rel="noopener noreferrer">보건복지부 원문 보기</a>
+            </div>
+          </li>
+          <li>
+            <span class="source-org">보건복지부</span>
+            <div>
+              <p class="source-title">아동수당 지급 안내 (2026.3.31 최종수정) · ｢아동수당법｣ 일부개정 (2026.3.20 공포)</p>
+              <p class="source-desc">2026년 만 9세 미만 → 2027년 만 10세 미만 → 2028년 11세 → 2029년 12세 → 2030년 만 13세 미만 · 수도권 월 10만 / 비수도권 10.5만 / 인구감소지역 우대 11만·특별 12만 원(지역화폐 +1만 원)</p>
+              <a href="https://mohw.go.kr/menu.es?mid=a10711030100" target="_blank" rel="noopener noreferrer">보건복지부 아동수당 안내</a>
+            </div>
+          </li>
+          <li>
+            <span class="source-org">보건복지부</span>
+            <div>
+              <p class="source-title">「2026년 부모급여, 이렇게 지원합니다」 (2026.1.14) · 2026년 영유아보육료 단가</p>
+              <p class="source-desc">0세 월 100만 원 · 1세 월 50만 원(만 2세 미만) · 어린이집 0세 보육료 58.4만 원 차감 후 현금 41.6만 원 · 1세 보육료 51.5만 원(현금 차액 없음)</p>
+              <a href="https://www.korea.kr/news/policyFocusView.do?newsId=148957936" target="_blank" rel="noopener noreferrer">정책브리핑 원문 보기</a>
+            </div>
+          </li>
+          <li>
+            <span class="source-org">보건복지부</span>
+            <div>
+              <p class="source-title">첫만남이용권 지원 안내 (국민행복카드) · ｢아동수당법 시행령｣ 제10조의3</p>
+              <p class="source-desc">2024년 1월 1일 이후 출생아: 첫째 200만 / 둘째 이상 300만 원 바우처 · 출생일부터 2년 이내 사용 · 2026년 12월 31일 이전 출생아에게 적용</p>
+              <a href="https://www.voucher.go.kr/voucher/firstEncounter.do" target="_blank" rel="noopener noreferrer">국민행복카드 첫만남이용권</a>
+            </div>
+          </li>
+          <li>
+            <span class="source-org">고용노동부</span>
+            <div>
+              <p class="source-title">고용보험법 시행령 제95조(육아휴직 급여) · 제95조의3(출생 후 18개월 이내 자녀에 대한 특례) (2026.9.18 시행)</p>
+              <p class="source-desc">1~3개월 통상임금 100%·상한 250만 / 4~6개월 100%·상한 200만 / 7개월~ 80%·상한 160만 · 하한 70만 원 · 사후지급금 폐지(2025.1.1) · 6+6 부모육아휴직제 상한 250·250·300·350·400·450만 원(부모 각각)</p>
+              <a href="https://www.work24.go.kr/cm/c/f/1100/selecSimulate12.do?systClId=SC00000251&amp;systId=SI00000402" target="_blank" rel="noopener noreferrer">고용24 육아휴직급여 모의계산</a>
+            </div>
+          </li>
+        </ul>
+        <p class="sources-foot">2027년 세부 시행령·고시(우대지역 명단, 신청 방법 등)는 추후 확정될 수 있어요. 이 페이지의 기준일 이후 변경된 내용은 복지로·고용24에서 확인하세요.</p>
+      </div>
+    </section>
+
+    <!-- ============================== CONFIG SLOTS ============================== -->
+    <div id="paid-kit-slot" class="container slot" hidden></div>
+    <div id="coupang-banner-slot" class="container slot" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">육아지원금 계산기</p>
+        <p class="footer-desc">2027 육아·출산 지원금 &amp; 육아휴직 급여 모의계산 · 무료 웹툴</p>
+      </div>
+      <div class="footer-meta">
+        <p>기준일 2026.12.20 · 보건복지부(복지로) · 고용노동부(고용24) 공개 자료 기준</p>
+        <p>참고용 모의계산이며 실제 지급액은 개인별 요건에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

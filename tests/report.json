@@ -1,0 +1,872 @@
+{
+  "project": "projects/baby-benefit-calc",
+  "title": "2027 육아·출산 지원금 & 육아휴직 급여 모의계산기",
+  "policy_standard_date": "2026-12-20",
+  "started_at": "2026-12-20T00:44:22+09:00",
+  "finished_at": "2026-12-20T00:44:32+09:00",
+  "base_url": "http://127.0.0.1:54573/",
+  "summary": {
+    "total": 114,
+    "passed": 114,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "server.serves",
+      "name": "로컬 HTTP 서버가 index.html 서빙",
+      "ok": true,
+      "detail": "http://127.0.0.1:54573/"
+    },
+    {
+      "id": "config.paidKit_default",
+      "name": "config.js paidKit 슬롯 기본 비활성(enabled:false) + title/url/ctaLabel 등 필드",
+      "ok": true,
+      "detail": "paidKit 슬롯 정의 확인"
+    },
+    {
+      "id": "config.coupang_default",
+      "name": "config.js coupangBanner 슬롯 기본 비활성(enabled:false) + disclosure 문구",
+      "ok": true,
+      "detail": "coupangBanner 슬롯 정의 확인"
+    },
+    {
+      "id": "config.siteUrl_deploy",
+      "name": "config.js siteUrl이 배포 주소(koreansumilim.github.io/baby-benefit-calc/)로 설정됨",
+      "ok": true,
+      "detail": "siteUrl: https://koreansumilim.github.io/baby-benefit-calc/"
+    },
+    {
+      "id": "static.robots",
+      "name": "robots.txt 존재 · 검색 크롤링 허용",
+      "ok": true,
+      "detail": "User-agent: * | Allow: /"
+    },
+    {
+      "id": "seo.lang_title",
+      "name": "lang=ko · title에 2027·육아·출산·지원금·계산기 포함",
+      "ok": true,
+      "detail": "2027 육아·출산 지원금 계산기 | 아이맞이지원금·아동기본수당·육아휴직 급여 모의계산"
+    },
+    {
+      "id": "seo.description",
+      "name": "meta description 80~180자 · 핵심 키워드 포함",
+      "ok": true,
+      "detail": "115자"
+    },
+    {
+      "id": "seo.keywords",
+      "name": "meta keywords에 주요 검색어 포함",
+      "ok": true,
+      "detail": "2027 육아 지원금, 출산 지원금 계산기, 아이맞이지원금, 아동기본수당, 첫만남이용권, 부모급여, 아동수당, 육아휴직 급여,"
+    },
+    {
+      "id": "seo.og",
+      "name": "OG 태그(type·title·description·image·locale·url) + twitter card",
+      "ok": true,
+      "detail": "2027 육아·출산 지원금 계산기 | 아이맞이지원금·아동기본수당·육아휴직 / https://koreansumilim.github.io/baby-benefit-calc/previews/og.png"
+    },
+    {
+      "id": "seo.viewport",
+      "name": "viewport 메타 존재",
+      "ok": true,
+      "detail": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "id": "seo.h1",
+      "name": "h1에 2027년·정부 지원금 문구",
+      "ok": true,
+      "detail": "2027년에 태어나는 아이, 정부 지원금 얼마나 받을까?"
+    },
+    {
+      "id": "seo.faq_jsonld",
+      "name": "JSON-LD FAQPage 6문항 이상 + Question/Answer 구조 유효 + WebApplication",
+      "ok": true,
+      "detail": "FAQ 10문항 · LD 2개"
+    },
+    {
+      "id": "seo.faq_match",
+      "name": "화면 FAQ(details) 문항 수·질문이 JSON-LD와 일치",
+      "ok": true,
+      "detail": "화면 10 / LD 10"
+    },
+    {
+      "id": "content.disclaimer",
+      "name": "참고용 안내 문구가 요구 문구와 정확히 일치",
+      "ok": true,
+      "detail": "본 계산 결과는 최신 정부 공개 기준을 바탕으로 한 참고용 모의계산이며, 지자체별 추가 출…"
+    },
+    {
+      "id": "content.official_links",
+      "name": "공식 사이트 링크(복지로·고용24·정부24·아이사랑·국민행복카드) 존재",
+      "ok": true,
+      "detail": "https://www.bokjiro.go.kr/, https://www.work24.go.kr/, https://www.gov.kr/, https://www.childcare.go.kr/, https://www.voucher.go.kr/"
+    },
+    {
+      "id": "content.sources",
+      "name": "출처 5건 + 기준일(2026.12.20)·보건복지부 2026.12.3 개편안·고용보험법 시행령 명시",
+      "ok": true,
+      "detail": "출처 5건"
+    },
+    {
+      "id": "slots.default_hidden",
+      "name": "paidKit·coupangBanner 슬롯은 기본 설정에서 숨김",
+      "ok": true,
+      "detail": "hidden=true"
+    },
+    {
+      "id": "default.total",
+      "name": "기본 상태(2027.01 첫째·가정양육·기본지역) 총액 4,840만원·regime new",
+      "ok": true,
+      "detail": "4,840만원 / 2027년 1월 1일 이후 출생 · 개편 기준"
+    },
+    {
+      "id": "default.labels",
+      "name": "총액 라벨·기준 배지·시나리오 칩(출생 예정·첫째·가정양육·기본지역)",
+      "ok": true,
+      "detail": "2027년 1월 출생 예정 / 첫째 / 가정양육 / 기본지역"
+    },
+    {
+      "id": "default.items_table",
+      "name": "항목별 표: 아이맞이지원금·아동기본수당·가정보육 가산금 3행, 합계 4,840만원",
+      "ok": true,
+      "detail": "['matching', 'childBasic', 'homeBonus'] · 합계 48400000"
+    },
+    {
+      "id": "default.bands_table",
+      "name": "기간별 표: 0~1세 1,200만 + 2세~12세 2,640만",
+      "ok": true,
+      "detail": "[12000000, 26400000]"
+    },
+    {
+      "id": "default.cash_line",
+      "name": "현금 수령액 안내(3,280만원 · 상품권 1,560만원 포함)",
+      "ok": true,
+      "detail": "현금 수령 약 3,280만원 · 바우처·지역사랑상품권 등 1,560만원 포함"
+    },
+    {
+      "id": "default.form_state",
+      "name": "폼 기본값: 출산 예정 월 13개 선택지(2026-12~2027-12), 월령 108개(0~107개월), 지역 2개(기본/우대)",
+      "ok": true,
+      "detail": "출생월 13개 · 월령 108개"
+    },
+    {
+      "id": "default.share_buttons",
+      "name": "결과 복사·결과 링크 복사 버튼 존재",
+      "ok": true,
+      "detail": "존재"
+    },
+    {
+      "id": "calc.new.first.home",
+      "name": "2027.01 출생 첫째·가정양육·기본지역 = 4,840만원 (복지부 Q&A)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.second.home",
+      "name": "2027.01 출생 둘째·가정양육·기본지역 = 5,040만원 (복지부 Q&A)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.third.home",
+      "name": "2027.01 출생 셋째 이상·가정양육·기본지역 = 5,340만원 (복지부 Q&A)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.first.priority",
+      "name": "2027.01 출생 첫째·가정양육·우대지역 = 6,900만원 (복지부 Q&A)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.second.priority",
+      "name": "2027.01 출생 둘째·우대지역 = 7,100만원 (복지부 Q&A)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.third.priority",
+      "name": "2027.01 출생 셋째 이상·우대지역 = 7,400만원 (복지부 Q&A)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.first.daycare",
+      "name": "2027.01 출생 첫째·어린이집·기본지역 = 4,120만원 (가산금 없음)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.first.daycare.priority",
+      "name": "2027.01 출생 첫째·어린이집·우대지역 = 1,500 + 4,680 = 6,180만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.jan_jun.2027-03",
+      "name": "2027.03 출생(1~6월) = 개편 총액 + 7월 차액 정산 안내",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.2027-07",
+      "name": "2027.07 출생 = 개편 기준 (차액 정산 안내 없음)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.first.home",
+      "name": "2026.12 출생 첫째·가정양육·수도권 = 200 + 1,800 + 1,560 = 3,560만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.second.home",
+      "name": "2026.12 출생 둘째·가정양육·수도권 = 300 + 1,800 + 1,560 = 3,660만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.first.daycare",
+      "name": "2026.12 출생 첫째·어린이집·수도권 = 총 3,560만원, 현금 2,059.2만원(0세 차액 41.6만)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.second.daycare",
+      "name": "2026.12 출생 둘째·어린이집·수도권 = 총 3,660만원, 현금 2,059.2만원, 바우처 300만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.nonmetro",
+      "name": "2026.12 출생 첫째·가정양육·비수도권 = 아동수당 10.5만×156 = 3,638만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.disadv_u",
+      "name": "2026.12 출생 첫째·가정양육·인구감소지역 우대 = 아동수당 11만×156 = 3,716만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.dec.disadv_s",
+      "name": "2026.12 출생 첫째·가정양육·인구감소지역 특별 = 아동수당 12만×156 = 3,872만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.12m",
+      "name": "현재 12개월(2025.12생) = 부모급여 1세 12개월 600 + 아동수당 144개월 1,440 = 2,040만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.12m.pending",
+      "name": "현재 12개월 + 첫만남이용권 미수령 체크 = 2,040 + 200 = 2,240만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.25m",
+      "name": "현재 25개월 = 부모급여 종료, 아동수당 131개월 1,310만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.25m.pending",
+      "name": "현재 25개월 + 첫만남 체크 = 2년 지나 대상 아님(0원 유지 + 안내)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.0m",
+      "name": "현재 0개월(2026.12생) = 1,200 + 600 + 1,560 = 3,360만원 (일시금 제외)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.0m.pending",
+      "name": "현재 0개월 + 첫만남 미수령 체크 = 3,560만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.old.born.107m",
+      "name": "현재 107개월(만 8세 11개월) = 아동수당 49개월 490만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.born.6m",
+      "name": "2027.08 시점 현재 6개월(2027.02생) = 아동기본수당 150개월 3,000 + 가산금 18개월 540 = 3,540만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.born.6m.pending",
+      "name": "2027.08 시점 현재 6개월 + 아이맞이지원금 미수령 체크 = 3,540 + 1,000 = 4,540만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.new.born.0m.priority",
+      "name": "2027.02 시점 현재 0개월·우대지역 = 1,500 + 5,400 = 6,900만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.300.12",
+      "name": "육아휴직 일반: 통상임금 300만·12개월 = 3×250 + 3×200 + 6×160 = 2,310만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.200.12",
+      "name": "육아휴직 일반: 통상임금 200만·12개월 = 3×200 + 3×200 + 6×160 = 2,160만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.150.12",
+      "name": "육아휴직 일반: 통상임금 150만·12개월 = 6×150 + 6×120 = 1,620만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.80.12",
+      "name": "육아휴직 일반: 통상임금 80만·12개월 = 6×80 + 6×70(하한) = 900만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.250.12",
+      "name": "육아휴직 일반: 통상임금 250만·12개월 = 3×250 + 3×200 + 6×160 = 2,310만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.6m",
+      "name": "육아휴직 일반: 통상임금 250만·6개월 = 3×250 + 3×200 = 1,350만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.odd",
+      "name": "육아휴직 일반: 통상임금 2,333,333원·12개월 = 3×2,333,333 + 3×2,000,000 + 6×1,600,000 = 22,599,999원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.single.100.12",
+      "name": "육아휴직 일반: 통상임금 100만·12개월 = 6×100 + 6×80 = 1,080만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.500.6",
+      "name": "6+6: 부모 각 500만·6개월 = 각 2,000만, 합 4,000만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.300.6",
+      "name": "6+6: 부모 각 300만·6개월 = 각 1,700만 (250+250+300+300+300+300), 합 3,400만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.400.6",
+      "name": "6+6: 부모 각 400만·6개월 = 각 1,950만 (250+250+300+350+400+400), 합 3,900만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.12m",
+      "name": "6+6: 부 500만·12개월(2,960만) + 모 400만·12개월(2,910만) = 5,870만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.uneven",
+      "name": "6+6 공통기간만 특례: 부 500만·6개월 + 모 500만·3개월 = 부 1,400만(800+600) + 모 800만 = 2,200만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.floor",
+      "name": "6+6 하한 70만: 부모 각 60만·6개월 = 각 420만원",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.leave.66.ineligible",
+      "name": "6+6 요건 미충족(생후 20개월) = 일반 기준 27,000,000원 + 안내",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.region.fallback.new",
+      "name": "개편 제도에서 현행 지역값(metro) → 기본지역으로 보정 (4,840만원)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.region.fallback.old",
+      "name": "현행 제도에서 개편 지역값(basic) → 수도권으로 보정 (3,560만원)",
+      "ok": true,
+      "detail": "오차 0원"
+    },
+    {
+      "id": "calc.consistency",
+      "name": "전 케이스 회계 검산: 버킷 합=총액, 기간별 합=월 지원금, 항목별 합=총액, 현금+비현금=총액",
+      "ok": true,
+      "detail": "44건 모두 일치"
+    },
+    {
+      "id": "calc.regime",
+      "name": "제도 판별: 2027-01 이후 출생=개편 / 2026-12 이하·현재 출생아=현행 / 2027년생 3개월=개편",
+      "ok": true,
+      "detail": "{\"newDue2027\": \"new\", \"oldDue2026\": \"current\", \"bornNow0\": \"current\", \"born2027\": \"new\"}"
+    },
+    {
+      "id": "share.text_builder",
+      "name": "공유 텍스트: 총액·버킷·기간별·육아휴직·기준일·링크·해시태그 포함",
+      "ok": true,
+      "detail": "[2027 육아·출산 지원금 모의계산] … 442자"
+    },
+    {
+      "id": "dom.old.daycare",
+      "name": "DOM: 2026-12 둘째·어린이집 → 3,660만원 · 현행 배지 · 지역 선택지 4개",
+      "ok": true,
+      "detail": "36600000 / ['metro', 'nonmetro', 'disadv_u', 'disadv_s']"
+    },
+    {
+      "id": "dom.old.daycare_notes",
+      "name": "DOM: 어린이집 차감 구조(0세 보육료 58.4·현금 41.6 / 1세 보육료 51.5·현금 0) 표시",
+      "ok": true,
+      "detail": "현금 수령 약 2,059.2만원 · 바우처·지역사랑상품권 등 1,600.8만원 포함"
+    },
+    {
+      "id": "dom.old.daycare_notice",
+      "name": "DOM: 어린이집 이용 안내 문구 노출",
+      "ok": true,
+      "detail": "2026년 12월 31일 이전 출생아라서 첫만남이용권·부모급여·아동수당(현행 제도) 기준으로 계산했어요. 어"
+    },
+    {
+      "id": "dom.back_to_new",
+      "name": "DOM: 2027-01 복귀 → 4,840만원, 지역 선택지 2개(기본/우대)로 전환",
+      "ok": true,
+      "detail": "48400000 / ['basic', 'priority']"
+    },
+    {
+      "id": "dom.jan_jun_notice",
+      "name": "DOM: 2027.03 출생 → 1~6월 출생아 7월 차액 정산 안내 노출",
+      "ok": true,
+      "detail": "2027년 1~6월 출생아는 출생 월부터 기존 첫만남이용권·부모급여·아동수당을 먼저 받고, 2027년 7월 이후 차액을 일괄 정산받아요. 위 금액은 최종 지원 총"
+    },
+    {
+      "id": "dom.leave_single",
+      "name": "DOM: 육아휴직 1명(300만·12개월) → 2,310만원, 필드 전환, 월별 표 12행",
+      "ok": true,
+      "detail": "1월 2500000 / 4월 2000000 / 7월 1600000 / 합계 총 12개월 합계 2,310만원"
+    },
+    {
+      "id": "dom.leave_single_basis",
+      "name": "DOM: 육아휴직 월별 표 적용 기준(통상임금 100%/80%·상한) 표시",
+      "ok": true,
+      "detail": "통상임금 100% · 상한 250만원 / 통상임금 80% · 상한 160만원"
+    },
+    {
+      "id": "dom.wage_chip",
+      "name": "DOM: 통상임금 빠른 선택 칩·6개월 → 육아휴직 1,350만원",
+      "ok": true,
+      "detail": "{'wage': '3000000', 'leave': '13500000'}"
+    },
+    {
+      "id": "dom.leave_66",
+      "name": "DOM: 6+6(부모 각 500만·6개월) → 4,000만원, 월별 표 6행, 6개월차 450만원 적용",
+      "ok": true,
+      "detail": "맞벌이 부모 모두 6+6 / 합계 2,000만원 2,000만원 4,000만원 6+6 특례(공통 6개월)"
+    },
+    {
+      "id": "dom.result_leave_total",
+      "name": "DOM: 6+6 결과 총액 = 4,840 + 4,000 = 8,840만원",
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "id": "dom.leave_66_uneven",
+      "name": "DOM: 6+6 비대칭(부 6·모 3개월) → 2,200만원 + 공통 3개월 특례 안내",
+      "ok": true,
+      "detail": "22000000"
+    },
+    {
+      "id": "dom.reset",
+      "name": "DOM: 초기화 → 기본 조건(2027-01·첫째·가정양육·휴직 없음·기본지역) 4,840만원 복귀",
+      "ok": true,
+      "detail": "48400000 / 2027-01"
+    },
+    {
+      "id": "dom.born",
+      "name": "DOM: 태어났어요·0개월 → 현행 제도 3,360만원(일시금 제외), 월령/체크박스 표시",
+      "ok": true,
+      "detail": "33600000 / ['2026년 12월생 · 현재 0개월', '첫째', '가정양육', '수도권']"
+    },
+    {
+      "id": "dom.born.pending",
+      "name": "DOM: 첫만남이용권 미수령 체크 → 200만원 추가(3,560만원)",
+      "ok": true,
+      "detail": "{'total': '35600000', 'lump': '2000000'}"
+    },
+    {
+      "id": "dom.born.12m",
+      "name": "DOM: 현재 12개월 + 첫만남 체크 → 2,240만원 (부모급여 600 + 아동수당 1,440 + 200)",
+      "ok": true,
+      "detail": "{'total': '22400000', 'monthly': '20400000'}"
+    },
+    {
+      "id": "dom.66_ineligible",
+      "name": "DOM: 생후 20개월 + 6+6 → 요건 미충족 안내 후 일반 기준 2,700만원",
+      "ok": true,
+      "detail": "27000000"
+    },
+    {
+      "id": "share.copy_result",
+      "name": "결과 복사: 클립보드에 총액·버킷·기간별·해시태그·링크 포함 + 토스트 노출",
+      "ok": true,
+      "detail": "492자 · [2027 육아·출산 지원금 모의계산]"
+    },
+    {
+      "id": "share.copy_link",
+      "name": "결과 링크 복사: 현재 조건이 쿼리로 담긴 절대 URL 복사",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/baby-benefit-calc/?order=second&status=prenatal&due=2026-12&region=metro&care=daycare&leave=single&wage=3000000&months=12"
+    },
+    {
+      "id": "share.link_restore",
+      "name": "공유 링크 재진입: 입력값과 결과(5,970만원) 완전 복원",
+      "ok": true,
+      "detail": "{\"total\": \"59700000\", \"due\": \"2026-12\", \"order\": \"second\", \"care\": \"daycare\", \"leave\": \"single\", \"wage\": \"3000000\", \"months\": \"12\", \"region\": \"metro\", \"regime\": \"current\"}"
+    },
+    {
+      "id": "faq.toggle",
+      "name": "FAQ 아코디언 토글 동작(클릭 시 열림)",
+      "ok": true,
+      "detail": "{'before': False, 'after': True, 'firstOpen': True}"
+    },
+    {
+      "id": "layout.desktop_initial",
+      "name": "데스크톱 1280px 초기: 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth 1280 / 1280"
+    },
+    {
+      "id": "layout.desktop_result",
+      "name": "데스크톱 1280px 결과 화면: 가로 스크롤 0 · 총 6,390만원",
+      "ok": true,
+      "detail": "scrollWidth 1280 / 1280 · total 6,390"
+    },
+    {
+      "id": "slots.paidKit_active",
+      "name": "config.js paidKit 활성화 시 판매 카드 노출(제목·가격·혜택·CTA·새 창 링크)",
+      "ok": true,
+      "detail": "육아 지원금·예방접종·가계부 올인원 시트 · 9,900원"
+    },
+    {
+      "id": "slots.coupang_active",
+      "name": "config.js coupangBanner 활성화 시 배너 + 파트너스 고지 문구 + sponsored 링크 노출",
+      "ok": true,
+      "detail": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를…"
+    },
+    {
+      "id": "config.siteUrl_meta",
+      "name": "siteUrl 설정 시 canonical·og:url·og:image·JSON-LD url 절대 주소로 반영",
+      "ok": true,
+      "detail": "https://example.github.io/baby-benefit-calc/previews/og.png"
+    },
+    {
+      "id": "slots.active_overflow",
+      "name": "슬롯 활성화 상태에서도 데스크톱 가로 스크롤 0",
+      "ok": true,
+      "detail": "1280/1280"
+    },
+    {
+      "id": "layout.mobile_initial",
+      "name": "모바일 390px 초기: 가로 스크롤 0 · 총 4,840만원",
+      "ok": true,
+      "detail": "scrollWidth 390 / 390 · offenders []"
+    },
+    {
+      "id": "layout.mobile_result",
+      "name": "모바일 390px 결과 화면: 가로 스크롤 0 · 총 6,390만원",
+      "ok": true,
+      "detail": "scrollWidth 390 / 390 · offenders []"
+    },
+    {
+      "id": "layout.mobile_66",
+      "name": "모바일 390px 6+6 결과(10,910만원): 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth 390 / 390 · offenders []"
+    },
+    {
+      "id": "layout.mobile_tables",
+      "name": "모바일 표는 카드형으로 쌓임(헤더 숨김·행 block) · 선택 버튼 높이 44px 이상",
+      "ok": true,
+      "detail": "thead=none tr=block seg=48px"
+    },
+    {
+      "id": "preview.og",
+      "name": "OG 공유 이미지 previews/og.png 생성(1200x630)",
+      "ok": true,
+      "detail": "338665 bytes"
+    },
+    {
+      "id": "preview.landing.png",
+      "name": "스크린샷 previews/landing.png 저장",
+      "ok": true,
+      "detail": "304880 bytes"
+    },
+    {
+      "id": "preview.result.png",
+      "name": "스크린샷 previews/result.png 저장",
+      "ok": true,
+      "detail": "168384 bytes"
+    },
+    {
+      "id": "preview.result_full.png",
+      "name": "스크린샷 previews/result_full.png 저장",
+      "ok": true,
+      "detail": "235119 bytes"
+    },
+    {
+      "id": "preview.result_66_full.png",
+      "name": "스크린샷 previews/result_66_full.png 저장",
+      "ok": true,
+      "detail": "261251 bytes"
+    },
+    {
+      "id": "preview.mobile.png",
+      "name": "스크린샷 previews/mobile.png 저장",
+      "ok": true,
+      "detail": "179329 bytes"
+    },
+    {
+      "id": "preview.mobile_landing.png",
+      "name": "스크린샷 previews/mobile_landing.png 저장",
+      "ok": true,
+      "detail": "426095 bytes"
+    },
+    {
+      "id": "preview.mobile_full.png",
+      "name": "스크린샷 previews/mobile_full.png 저장",
+      "ok": true,
+      "detail": "2727609 bytes"
+    },
+    {
+      "id": "preview.slots_active.png",
+      "name": "스크린샷 previews/slots_active.png 저장",
+      "ok": true,
+      "detail": "164009 bytes"
+    },
+    {
+      "id": "console.errors0",
+      "name": "전체 테스트 세션 콘솔 에러 0건",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "console.pageerrors0",
+      "name": "전체 테스트 세션 페이지 에러(예외) 0건",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "network.external0",
+      "name": "외부 요청 0건 (100% 로컬 정적 리소스)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "network.failed0",
+      "name": "로컬 리소스 로드 실패 0건",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "metrics": {
+    "seo": {
+      "lang": "ko",
+      "title": "2027 육아·출산 지원금 계산기 | 아이맞이지원금·아동기본수당·육아휴직 급여 모의계산",
+      "desc": "2027년 출산·육아 지원금을 1분 만에 모의계산하세요. 첫만남이용권·부모급여·아동수당부터 2027년 개편 아이맞이지원금·아동기본수당, 육아휴직 급여·6+6 부모육아휴직제까지 최신 정부 기준으로 계산합니다.",
+      "keywords": "2027 육아 지원금, 출산 지원금 계산기, 아이맞이지원금, 아동기본수당, 첫만남이용권, 부모급여, 아동수당, 육아휴직 급여, 6+6 부모육아휴직제, 출산 지원금 모의계산",
+      "ogTitle": "2027 육아·출산 지원금 계산기 | 아이맞이지원금·아동기본수당·육아휴직 급여 모의계산",
+      "ogDesc": "2027년 출산·육아 지원금을 1분 만에 모의계산하세요. 아이맞이지원금·아동기본수당·첫만남이용권·부모급여·아동수당·육아휴직 급여까지 최신 정부 기준으로 한 번에 계산해요.",
+      "ogImage": "https://koreansumilim.github.io/baby-benefit-calc/previews/og.png",
+      "ogUrlExists": true,
+      "ogType": "website",
+      "ogLocale": "ko_KR",
+      "twCard": "summary_large_image",
+      "twTitle": "2027 육아·출산 지원금 계산기",
+      "canonicalExists": true,
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "faqCount": 10,
+      "faqValid": true,
+      "faqQuestions": [
+        "2027년에 태어나는 아이는 첫만남이용권·부모급여 대신 무엇을 받나요?",
+        "2026년 이전에 태어난 아이의 부모급여·아동수당은 그대로인가요?",
+        "어린이집을 이용하면 부모급여가 줄어드나요?",
+        "아동기본수당과 아동수당은 몇 살까지 받나요?",
+        "2027년 육아휴직 급여는 얼마인가요?",
+        "6+6 부모육아휴직제는 무엇인가요?",
+        "맞벌이인데 한 사람만 육아휴직을 쓰면 얼마를 받나요?",
+        "지자체 출산지원금도 계산에 포함되나요?",
+        "2027년 1~6월에 태어나는 아이는 어떻게 받나요?",
+        "이 계산 결과만 믿어도 되나요?"
+      ],
+      "appLd": true,
+      "ldCount": 2,
+      "h1": "2027년에 태어나는 아이, 정부 지원금 얼마나 받을까?",
+      "faqDetails": 10,
+      "faqSummaryTexts": [
+        "2027년에 태어나는 아이는 첫만남이용권·부모급여 대신 무엇을 받나요?",
+        "2026년 이전에 태어난 아이의 부모급여·아동수당은 그대로인가요?",
+        "어린이집을 이용하면 부모급여가 줄어드나요?",
+        "아동기본수당과 아동수당은 몇 살까지 받나요?",
+        "2027년 육아휴직 급여는 얼마인가요?",
+        "6+6 부모육아휴직제는 무엇인가요?",
+        "맞벌이인데 한 사람만 육아휴직을 쓰면 얼마를 받나요?",
+        "지자체 출산지원금도 계산에 포함되나요?",
+        "2027년 1~6월에 태어나는 아이는 어떻게 받나요?",
+        "이 계산 결과만 믿어도 되나요?"
+      ],
+      "disclaimer": "본 계산 결과는 최신 정부 공개 기준을 바탕으로 한 참고용 모의계산이며, 지자체별 추가 출산지원금이나 개별 고용보험 요건에 따라 실제 지급액과 다를 수 있습니다. 정확한 지급액은 복지로·고용24에서 확인하세요.",
+      "officialLinks": [
+        "https://www.bokjiro.go.kr/",
+        "https://www.work24.go.kr/",
+        "https://www.gov.kr/",
+        "https://www.childcare.go.kr/",
+        "https://www.voucher.go.kr/"
+      ],
+      "sourceItems": 5,
+      "sourceText": "기준·출처 이 계산기에 반영한 공식 기준 기준일 2026년 12월 20일 · 아래 보건복지부·고용노동부 공식 자료를 직접 확인해 반영했어요. 보건복지부 「2027년 양육지원급여 개편방안」 — 2027년 예산 153조 3,397억 원 확정 보도참고자료 (2026.12.3) 2026.12.2 국회 의결 · 2027년 1월 1일 이후 출생아부터 아이맞이지원금(첫째 1,000 / 둘째 1,200 / 셋째 이상 1,500만 원, 우대 +500만 원)·아동기본수당(기본 월 20 / 우대 월 30만 원, 0~1세 가정보육 가산금 월 30만 원) · 2027년 1~6월 출생아 소급 정산 보건복지부 원문 보기 보건복지부 아동수당 지급 안내 (2026.3.31 최종수정) · ｢아동수당법｣ 일부개정 (2026.3.20 공포) 2026년 만 9세 미만 → 2027년 만 10세 미만 → 2028년 11세 → 2029년 12세 → 2030년 만 13세 미만 · 수도권 월 10만 / 비수도권 10.5만 / 인구감소지역 우대 11만·특별 12만 원(지역화폐 +1만 원) 보건복지부 아동수당 안내 보건복지부 「2026년 부모급여, 이렇게 지원합니다」 (2026.1.14) · 2026년 영유아보육료 단가 0세 월 100만 원 · 1세 월 50만 원(만 2세 미만) · 어린이집 0세 보육료 58.4만 원 차감 후 현금 41.6만 원 · 1세 보육료 51.5만 원(현금 차액 없음) 정책브리핑 원문 보기 보건복지부 첫만남이용권 지원 안내 (국민행복카드) · ｢아동수당법 시행령｣ 제10조의3 2024년 1월 1일 이후 출생아: 첫째 200만 / 둘째 이상 300만 원 바우처 · 출생일부터 2년 이내 사용 · 2026년 12월 31일 이전 출생아에게 적용 국민행복카드 첫만남이용권 고용노동부 고용보험법 시행령 제95조(육아휴직 급여) · 제95조의3(출생 후 18개월 이내 자녀에 대한 특례) (2026.9.18 시행) 1~3개월 통상임금 100%·상한 250만 / 4~6개월 100%·상한 200만 / 7개월~ 80%·상한 160만 · 하한 70만 원 · 사후지급금 폐지(2025.1.1) · 6+6 부모육아휴직제 상한 250·250·300·350·400·450만 원(부모 각각) 고용24 육아휴직급여 모의계산 2027년 세부 시행령·고시(우대지역 명단, 신청 방법 등)는 추후 확정될 수 있어요. 이 페이지의 기준일 이후 변경된 내용은 복지로·고용24에서 확인하세요.",
+      "footerText": "육아지원금 계산기 2027 육아·출산 지원금 & 육아휴직 급여 모의계산 · 무료 웹툴 기준일 2026.12.20 · 보건복지부(복지로) · 고용노동부(고용24) 공개 자료 기준 참고용 모의계산이며 실제 지급액은 개인별 요건에 따라 달라질 수 있습니다.",
+      "slotKitHidden": true,
+      "slotCpHidden": true
+    },
+    "initial": {
+      "totalWon": "48400000",
+      "totalText": "4,840",
+      "lumpWon": "10000000",
+      "monthlyWon": "38400000",
+      "leaveWon": "0",
+      "basis": "2027년 1월 1일 이후 출생 · 개편 기준",
+      "regime": "new",
+      "totalLabel": "태어나서 만 13세까지 받는 예상 지원금",
+      "chips": [
+        "2027년 1월 출생 예정",
+        "첫째",
+        "가정양육",
+        "기본지역"
+      ],
+      "itemRows": [
+        "matching",
+        "childBasic",
+        "homeBonus"
+      ],
+      "itemAmounts": [
+        10000000,
+        31200000,
+        7200000
+      ],
+      "itemsTotalWon": 48400000,
+      "bandRows": [
+        "age01",
+        "age2"
+      ],
+      "bandAmounts": [
+        12000000,
+        26400000
+      ],
+      "leaveHidden": true,
+      "dueOptions": [
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-06",
+        "2027-07",
+        "2027-08",
+        "2027-09",
+        "2027-10",
+        "2027-11",
+        "2027-12"
+      ],
+      "dueValue": "2027-01",
+      "ageOptions": 108,
+      "ageWrapHidden": true,
+      "pendingWrapHidden": true,
+      "regionOptions": [
+        "basic",
+        "priority"
+      ],
+      "regionValue": "basic",
+      "singleHidden": true,
+      "bothHidden": true,
+      "notices": [
+        "2027년 1~6월 출생아는 출생 월부터 기존 첫만남이용권·부모급여·아동수당을 먼저 받고, 2027년 7월 이후 차액을 일괄 정산받아요. 위 금액은 최종 지원 총액 기준이에요.",
+        "2027년 1월 1일 이후 출생아부터 적용되는 아이맞이지원금·아동기본수당(개편 기준)으로 계산했어요.",
+        "2027년 7월부터 개편 급여가 시행되고, 2027년 1월 1일 이후 출생아부터 소급 적용돼요."
+      ],
+      "copyBtn": true,
+      "linkBtn": true,
+      "cashText": "현금 수령 약 3,280만원 · 바우처·지역사랑상품권 등 1,560만원 포함"
+    },
+    "pure_cases": 44,
+    "pure_failed": [],
+    "overflow_desktop_initial": {
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "offenders": []
+    },
+    "config_active": {
+      "kitHidden": false,
+      "kitState": "active",
+      "kitTitle": "육아 지원금·예방접종·가계부 올인원 시트",
+      "kitPrice": "9,900원",
+      "kitBullets": 2,
+      "kitHref": "https://example.com/kit",
+      "kitTarget": "_blank",
+      "kitRel": "noopener sponsored",
+      "kitText": "올인원 시트 미리보기",
+      "cpHidden": false,
+      "cpState": "active",
+      "cpTitle": "출산·육아 필수템 모아보기",
+      "cpHref": "https://link.coupang.com/example",
+      "cpTarget": "_blank",
+      "cpRel": "noopener sponsored",
+      "cpDisclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.",
+      "canonical": "https://example.github.io/baby-benefit-calc/",
+      "ogUrl": "https://example.github.io/baby-benefit-calc/",
+      "ogImage": "https://example.github.io/baby-benefit-calc/previews/og.png",
+      "appLdUrl": "https://example.github.io/baby-benefit-calc/",
+      "overflow": "1280/1280"
+    },
+    "overflow_mobile_initial": {
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "offenders": []
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "copied_text_preview": "[2027 육아·출산 지원금 모의계산]\n2027년 1월 출생 예정 · 첫째 · 가정양육 · 기본지역\n\n총 예상 지원금 4,840만원 (태어나서 만 13세까지 받는 예상 지원금)\n· 출산 일시금(아이맞이지원금): 1,000만원\n· 월 지원금(아동기본수당 + 가정보육 가산금): 3,840만원\n· 육아휴직 급여: 0만원\n\n0~1세 (0~23개월) — 월 50만원 × 24개월 = 1,200만원\n2세~12세 (24개월~만 13세 전) — 월 20만원 × 132개월 = 2,640만원\n\n※ 보건복지부·고용노동부 공개 기준 참고용 모의계산 (기준일 2026-12-20)\n내 조건으로 계산하기: https://koreansumilim.github.io/baby-benefit-calc/?order=first&status=prenatal&due=2027-01&region=basic&care=home&leave=none\n#육아지원금 #출산지원금 #2027육아지원금 #육아휴직급여 #아동기본수당"
+}

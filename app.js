@@ -1090,7 +1090,7 @@
   }
 
   function renderSlots() {
-    /* 유료 올인원 시트 슬롯 */
+    /* 연결 배너 슬롯 (AI 부수익 진단기 · 유료 템플릿 등) */
     var kit = CONFIG.paidKit || {};
     var kitSlot = document.getElementById('paid-kit-slot');
     if (kitSlot) {
@@ -1101,9 +1101,9 @@
           ? '<ul class="promo-bullets">' + kit.bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') + '</ul>'
           : '';
         kitSlot.innerHTML =
-          '<aside class="promo-card promo-kit" id="paid-kit-card" aria-label="' + escapeHtml(kit.title || '유료 템플릿') + '">' +
+          '<aside class="promo-card promo-kit" id="paid-kit-card" aria-label="' + escapeHtml(kit.title || '연결 배너') + '">' +
             '<div class="promo-body">' +
-              '<span class="promo-badge">' + escapeHtml(kit.badge || '유료 템플릿') + '</span>' +
+              '<span class="promo-badge">' + escapeHtml(kit.badge || '추천') + '</span>' +
               '<h3 class="promo-title">' + escapeHtml(kit.title || '') + '</h3>' +
               '<p class="promo-desc">' + escapeHtml(kit.description || '') + '</p>' +
               bullets +
@@ -1112,7 +1112,7 @@
             '<div class="promo-action">' +
               (kit.priceLabel ? '<p class="promo-price"><span>' + escapeHtml(kit.priceLabel) + '</span></p>' : '') +
               (kit.priceNote ? '<p class="promo-price-note">' + escapeHtml(kit.priceNote) + '</p>' : '') +
-              '<a class="btn btn-primary" id="paid-kit-cta" href="' + escapeHtml(kit.url) + '" target="_blank" rel="noopener sponsored">' + escapeHtml(kit.ctaLabel || '보러 가기') + '</a>' +
+              '<a class="btn btn-primary" id="paid-kit-cta" href="' + escapeHtml(kit.url) + '" target="_blank" rel="' + escapeHtml(kit.rel || 'noopener sponsored') + '">' + escapeHtml(kit.ctaLabel || '보러 가기') + '</a>' +
             '</div>' +
           '</aside>';
       } else {

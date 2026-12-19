@@ -2,12 +2,12 @@
   "project": "projects/baby-benefit-calc",
   "title": "2027 육아·출산 지원금 & 육아휴직 급여 모의계산기",
   "policy_standard_date": "2026-12-20",
-  "started_at": "2026-12-20T01:05:28+09:00",
-  "finished_at": "2026-12-20T01:05:38+09:00",
-  "base_url": "http://127.0.0.1:47693/",
+  "started_at": "2026-12-20T04:52:48+09:00",
+  "finished_at": "2026-12-20T04:53:10+09:00",
+  "base_url": "http://127.0.0.1:45423/",
   "summary": {
-    "total": 117,
-    "passed": 117,
+    "total": 120,
+    "passed": 120,
     "failed": 0
   },
   "checks": [
@@ -15,7 +15,7 @@
       "id": "server.serves",
       "name": "로컬 HTTP 서버가 index.html 서빙",
       "ok": true,
-      "detail": "http://127.0.0.1:47693/"
+      "detail": "http://127.0.0.1:45423/"
     },
     {
       "id": "static.google_site_verification",
@@ -24,10 +24,10 @@
       "detail": "mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0"
     },
     {
-      "id": "config.paidKit_default",
-      "name": "config.js paidKit 슬롯 기본 비활성(enabled:false) + title/url/ctaLabel 등 필드",
+      "id": "config.paidKit_active",
+      "name": "config.js paidKit 라이브 활성(enabled:true) + AI 부수익 진단기 배지·제목·설명·링크·CTA(가격표 없음)",
       "ok": true,
-      "detail": "paidKit 슬롯 정의 확인"
+      "detail": "paidKit → ai-income-finder 연결"
     },
     {
       "id": "config.coupang_active",
@@ -120,10 +120,16 @@
       "detail": "출처 5건"
     },
     {
-      "id": "slots.default_paidkit_hidden",
-      "name": "paidKit 슬롯은 기본 설정에서 숨김(준비 중)",
+      "id": "slots.default_paidkit_active",
+      "name": "기본 설정에서 paidKit(AI 부수익 진단기) 배너 활성: 배지·제목·설명·CTA·링크(_blank/noopener) + 가격표 없음",
       "ok": true,
-      "detail": "hidden=true"
+      "detail": "육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기 · https://koreansumilim.github.io/ai-income-finder/"
+    },
+    {
+      "id": "slots.default_banners_stack",
+      "name": "진단기 배너가 쿠팡 파트너스 배너 위에 겹침 없이 위아래로 표시(같은 너비·분리 간격)",
+      "ok": true,
+      "detail": "kit={'x': 100, 'top': 5181, 'bottom': 5351, 'w': 1080, 'h': 170} cp={'x': 100, 'top': 5377, 'bottom': 5547, 'w': 1080, 'h': 170}"
     },
     {
       "id": "slots.default_coupang_active",
@@ -636,6 +642,12 @@
       "detail": "thead=none tr=block seg=48px"
     },
     {
+      "id": "slots.mobile_stack",
+      "name": "모바일 390px: 진단기 배너·쿠팡 배너가 겹침 없이 위아래로 쌓이고 링크 유지",
+      "ok": true,
+      "detail": "{'kitBottom': 11970, 'kitW': 360, 'kitH': 286, 'cpTop': 11996, 'cpW': 360, 'kitHref': 'https://koreansumilim.github.io/ai-income-finder/', 'cpHref': 'https://link.coupang.com/a/jB68aTwTvw'}"
+    },
+    {
       "id": "preview.og",
       "name": "OG 공유 이미지 previews/og.png 생성(1200x630)",
       "ok": true,
@@ -651,7 +663,7 @@
       "id": "preview.result.png",
       "name": "스크린샷 previews/result.png 저장",
       "ok": true,
-      "detail": "175241 bytes"
+      "detail": "175172 bytes"
     },
     {
       "id": "preview.result_full.png",
@@ -681,13 +693,19 @@
       "id": "preview.mobile_full.png",
       "name": "스크린샷 previews/mobile_full.png 저장",
       "ok": true,
-      "detail": "3261921 bytes"
+      "detail": "3397138 bytes"
+    },
+    {
+      "id": "preview.slots_default.png",
+      "name": "스크린샷 previews/slots_default.png 저장",
+      "ok": true,
+      "detail": "215645 bytes"
     },
     {
       "id": "preview.slots_active.png",
       "name": "스크린샷 previews/slots_active.png 저장",
       "ok": true,
-      "detail": "155091 bytes"
+      "detail": "208500 bytes"
     },
     {
       "id": "console.errors0",
@@ -771,8 +789,32 @@
       "sourceItems": 5,
       "sourceText": "기준·출처 이 계산기에 반영한 공식 기준 기준일 2026년 12월 20일 · 아래 보건복지부·고용노동부 공식 자료를 직접 확인해 반영했어요. 보건복지부 「2027년 양육지원급여 개편방안」 — 2027년 예산 153조 3,397억 원 확정 보도참고자료 (2026.12.3) 2026.12.2 국회 의결 · 2027년 1월 1일 이후 출생아부터 아이맞이지원금(첫째 1,000 / 둘째 1,200 / 셋째 이상 1,500만 원, 우대 +500만 원)·아동기본수당(기본 월 20 / 우대 월 30만 원, 0~1세 가정보육 가산금 월 30만 원) · 2027년 1~6월 출생아 소급 정산 보건복지부 원문 보기 보건복지부 아동수당 지급 안내 (2026.3.31 최종수정) · ｢아동수당법｣ 일부개정 (2026.3.20 공포) 2026년 만 9세 미만 → 2027년 만 10세 미만 → 2028년 11세 → 2029년 12세 → 2030년 만 13세 미만 · 수도권 월 10만 / 비수도권 10.5만 / 인구감소지역 우대 11만·특별 12만 원(지역화폐 +1만 원) 보건복지부 아동수당 안내 보건복지부 「2026년 부모급여, 이렇게 지원합니다」 (2026.1.14) · 2026년 영유아보육료 단가 0세 월 100만 원 · 1세 월 50만 원(만 2세 미만) · 어린이집 0세 보육료 58.4만 원 차감 후 현금 41.6만 원 · 1세 보육료 51.5만 원(현금 차액 없음) 정책브리핑 원문 보기 보건복지부 첫만남이용권 지원 안내 (국민행복카드) · ｢아동수당법 시행령｣ 제10조의3 2024년 1월 1일 이후 출생아: 첫째 200만 / 둘째 이상 300만 원 바우처 · 출생일부터 2년 이내 사용 · 2026년 12월 31일 이전 출생아에게 적용 국민행복카드 첫만남이용권 고용노동부 고용보험법 시행령 제95조(육아휴직 급여) · 제95조의3(출생 후 18개월 이내 자녀에 대한 특례) (2026.9.18 시행) 1~3개월 통상임금 100%·상한 250만 / 4~6개월 100%·상한 200만 / 7개월~ 80%·상한 160만 · 하한 70만 원 · 사후지급금 폐지(2025.1.1) · 6+6 부모육아휴직제 상한 250·250·300·350·400·450만 원(부모 각각) 고용24 육아휴직급여 모의계산 2027년 세부 시행령·고시(우대지역 명단, 신청 방법 등)는 추후 확정될 수 있어요. 이 페이지의 기준일 이후 변경된 내용은 복지로·고용24에서 확인하세요.",
       "footerText": "육아지원금 계산기 2027 육아·출산 지원금 & 육아휴직 급여 모의계산 · 무료 웹툴 기준일 2026.12.20 · 보건복지부(복지로) · 고용노동부(고용24) 공개 자료 기준 참고용 모의계산이며 실제 지급액은 개인별 요건에 따라 달라질 수 있습니다.",
-      "slotKitHidden": true,
-      "slotKitState": "off",
+      "slotKitHidden": false,
+      "slotKitState": "active",
+      "kitBadge": "육아 중 부수익 루트",
+      "kitTitle": "육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기",
+      "kitDesc": "얼굴·인스타 공개 없이 집에서 시작할 수 있는 AI 부업 유형을 6문항 1분 진단으로 확인해 보세요.",
+      "kitNote": "무료 · 회원가입 없음 · 답변은 브라우저에만 저장",
+      "kitPrice": "",
+      "kitBullets": 0,
+      "kitHref": "https://koreansumilim.github.io/ai-income-finder/",
+      "kitTarget": "_blank",
+      "kitRel": "noopener",
+      "kitCta": "1분 무료 진단 해보기",
+      "kitRect": {
+        "x": 100,
+        "top": 5181,
+        "bottom": 5351,
+        "w": 1080,
+        "h": 170
+      },
+      "cpRect": {
+        "x": 100,
+        "top": 5377,
+        "bottom": 5547,
+        "w": 1080,
+        "h": 170
+      },
       "slotCpHidden": false,
       "slotCpState": "active",
       "cpTitle": "육아맘 필수 준비물 · 아기 물티슈 바로 보기",

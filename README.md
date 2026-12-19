@@ -5,7 +5,7 @@
 
 - 기준일: **2026년 12월 20일**
 - 배포 주소: https://koreansumilim.github.io/baby-benefit-calc/ (GitHub Pages · `main` root)
-- 상태: 제작·로컬 Playwright 전수 검증 완료 (117/117 통과) · GitHub Pages 공개 배포 · 쿠팡 파트너스 배너 라이브 활성(2026-12-20)
+- 상태: 제작·로컬 Playwright 전수 검증 완료 (120/120 통과) · GitHub Pages 공개 배포 · AI 부수익 진단기 배너(paidKit)·쿠팡 파트너스 배너 라이브 활성(2026-12-20)
 
 ---
 
@@ -18,7 +18,7 @@
 | 내역표 | 항목별 총액 표(첫만남이용권·부모급여·아동수당·아이맞이지원금·아동기본수당·가정보육 가산금·육아휴직 급여), 기간별 월 지원금 표(0세·1세·2~12세), 육아휴직 월별 급여 표(일반·6+6) |
 | 참고 안내 | 요구된 참고용 안내 문구 + 공식 링크(복지로·고용24·정부24·아이사랑·국민행복카드) + 출처 5건 |
 | 공유 | **결과 복사**(맘카페·단톡방 붙여넣기용 텍스트 + 해시태그 + 링크), **결과 링크 복사**(입력값을 쿼리스트링으로 담아 재진입 시 완전 복원), 지원 기기에서 네이티브 공유 |
-| 수익 연결 슬롯 | `config.js`의 `paidKit`(육아 지원금·예방접종·가계부 올인원 시트, 기본 숨김) · `coupangBanner`(쿠팡 파트너스 육아템 배너 — **2026-12-20 라이브 활성**, 공식 대가성 문구 포함) |
+| 수익 연결 슬롯 | `config.js`의 `paidKit`(AI 부수익 1분 진단기 `https://koreansumilim.github.io/ai-income-finder/` 연결 배너 — **2026-12-20 라이브 활성**) · `coupangBanner`(쿠팡 파트너스 육아템 배너 — **2026-12-20 라이브 활성**, 공식 대가성 문구 포함). 두 배너는 페이지 하단에 위아래로 쌓여 표시 |
 | SEO | 네이버·구글용 `<title>`·meta description·keywords, OG/Twitter 카드, JSON-LD `FAQPage` 10문항 + `WebApplication`, FAQ 10문항 화면 일치, `previews/og.png`(1200×630), `robots.txt` |
 | UI | 소프트 아이보리 바탕(`#FCFBF8`)에 피치(`#FFF1EB`/`#D96B43`)·민트(`#EAF7F2`/`#1F7A62`)·라벤더(`#F2EEFF`/`#6750A4`)·버터(`#FFF8E6`)·스카이(`#ECF5FF`) 파스텔 멀티컬러를 분산한 디자인(포인트 딥 인디고 `#2E3550`, 텍스트 대비 4.5:1 이상), 모바일 390px 가로 스크롤 0(표는 카드형으로 쌓임), 데스크톱 1280px 정상 |
 
@@ -40,11 +40,12 @@ projects/baby-benefit-calc/
 │   ├── mobile.png          모바일 390 결과
 │   ├── mobile_landing.png  모바일 390 랜딩
 │   ├── mobile_full.png     모바일 390 전체 페이지
-│   ├── slots_active.png    paidKit·coupangBanner 활성화 예시
+│   ├── slots_default.png   기본 설정 하단(진단기 배너 + 쿠팡 배너)
+│   ├── slots_active.png    paidKit(유료 템플릿형)·coupangBanner 활성화 예시
 │   └── og.png              OG 공유 이미지(1200×630)
 └── tests/
     ├── verify.py       로컬 HTTP 서버 + Playwright headless Chromium 전수 검증
-    └── report.json     최근 검증 결과(117/117 통과)
+    └── report.json     최근 검증 결과(120/120 통과)
 ```
 
 ---
@@ -110,24 +111,26 @@ projects/baby-benefit-calc/
 
 `config.js`의 값만 바꾸면 배포 없이(또는 파일 저장만으로) 바로 반영됩니다.
 
-### 3-1. 유료 「육아 지원금·예방접종·가계부 올인원 시트」 켜기
+### 3-1. 연결 배너 `paidKit` — 현재 AI 부수익 1분 진단기로 라이브 활성
 
 ```js
 paidKit: {
   enabled: true,                      // false → 숨김
-  badge: '유료 템플릿',
-  title: '육아 지원금·예방접종·가계부 올인원 시트',
-  description: '받을 수 있는 지원금 신청 일정, 예방접종 기록, 육아 가계부를 한 파일에서 관리하는 구글 시트 템플릿이에요.',
-  bullets: ['월별 지원금 입금 체크', '예방접종·검진 일정', '육아 가계부 요약'],
-  priceLabel: '9,900원',
-  priceNote: '출시 기념가 · 가격은 달라질 수 있어요',
-  ctaLabel: '올인원 시트 미리보기',
-  url: 'https://크몽·크티·스마트스토어_상품주소',   // 이 값이 있어야 노출
-  note: '결제는 연결한 판매 페이지에서 이루어집니다.'
+  badge: '육아 중 부수익 루트',
+  title: '육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기',
+  description: '얼굴·인스타 공개 없이 집에서 시작할 수 있는 AI 부업 유형을 6문항 1분 진단으로 확인해 보세요.',
+  bullets: [],                        // 선택: 혜택 칩 목록
+  priceLabel: '',                     // 선택: 비우면 가격 표시 없음
+  priceNote: '',
+  ctaLabel: '1분 무료 진단 해보기',
+  url: 'https://koreansumilim.github.io/ai-income-finder/',
+  note: '무료 · 회원가입 없음 · 답변은 브라우저에만 저장',
+  rel: 'noopener'                     // 비우면 'noopener sponsored'
 }
 ```
 
-→ 페이지 하단(`main` 끝, 푸터 위)에 판매 카드가 나타나고 CTA는 새 창(`target="_blank" rel="noopener sponsored"`)으로 열립니다.
+→ 페이지 하단(`main` 끝, 쿠팡 배너 위)에 카드가 나타나고 CTA는 새 창(`target="_blank"`)으로 열립니다.
+유료 템플릿을 붙일 때는 `badge`·`title`·`description`·`priceLabel`·`bullets`를 채우고 `rel: 'noopener sponsored'`로 두면 됩니다.
 
 ### 3-2. 쿠팡 파트너스 육아템 배너 켜기
 
@@ -169,9 +172,9 @@ python3 tests/verify.py
 # → tests/report.json 갱신, previews/*.png 재생성, 실패 시 exit code 1
 ```
 
-### 검증 항목 (117개 · 최근 결과 117/117 통과)
+### 검증 항목 (120개 · 최근 결과 120/120 통과)
 
-- **정적/SEO**: title·description·keywords·OG·Twitter·canonical·viewport·h1 / `google-site-verification` 메타 보존 / JSON-LD `FAQPage` 10문항(Question·Answer 구조 유효)·`WebApplication` / 화면 FAQ 10문항과 JSON-LD 일치 / 요구된 참고 안내 문구 정확 일치 / 공식 링크 5개 / 출처 5건·기준일 / `config.js` coupangBanner 라이브 활성 + 공식 대가성 문구 통일 / `robots.txt`
+- **정적/SEO**: title·description·keywords·OG·Twitter·canonical·viewport·h1 / `google-site-verification` 메타 보존 / JSON-LD `FAQPage` 10문항(Question·Answer 구조 유효)·`WebApplication` / 화면 FAQ 10문항과 JSON-LD 일치 / 요구된 참고 안내 문구 정확 일치 / 공식 링크 5개 / 출처 5건·기준일 / `config.js` paidKit 라이브 활성(AI 부수익 진단기 배지·제목·설명·링크·CTA, 가격표 없음) + coupangBanner 라이브 활성 + 공식 대가성 문구 통일 / `robots.txt`
 - **계산 정확도(원 단위 오차 0)**: 44개 케이스
   - 개편: 기본지역 첫째 4,840만·둘째 5,040만·셋째 5,340만, 우대지역 6,900만·7,100만·7,400만, 어린이집 4,120만·6,180만, 2027.03 출생 차액 정산 안내, 2027.07 출생 안내 구분
   - 현행: 2026.12 첫째 가정양육 3,560만, 둘째 3,660만, 어린이집 현금 2,059.2만(0세 현금 41.6만/월), 비수도권 3,638만, 인구감소지역 우대 3,716만·특별 3,872만
@@ -181,7 +184,7 @@ python3 tests/verify.py
   - 회계 검산: 버킷 합=총액, 기간별 합=월 지원금, 항목별 합=총액, 현금+비현금=총액 (44건 모두 일치)
 - **DOM E2E**: 입력 변경 즉시 재계산, 지역 선택지 자동 전환(개편 2개 ↔ 현행 4개), 출산 전/태어났어요 필드 전환, 어린이집 차감 문구, 1~6월 출생 안내, 육아휴직 1명·6+6 월별 표(행 수·1/3/4/6/7/12개월차 금액·적용 기준·합계), 빠른 선택 칩, 초기화, 첫만남 미수령 체크, 6+6 요건 미충족 안내
 - **공유**: 결과 복사(클립보드 텍스트에 총액·버킷·기간별·해시태그·링크 포함 + 토스트), 결과 링크 복사(쿼리스트링 URL), 링크 재진입 시 입력값·결과 완전 복원(5,970만원 케이스)
-- **슬롯**: `paidKit` 기본 숨김 / 기본 설정에서 `coupangBanner` 활성(지정 제목·설명·배지·CTA·단축 링크·`target="_blank"`·`rel="noopener sponsored"`·공식 대가성 문구) / `paidKit`·`coupangBanner` 활성화 시 제목·가격·혜택·고지 문구 노출 / `siteUrl` 메타 반영 / 활성화 상태 가로 스크롤 0
+- **슬롯**: 기본 설정에서 `paidKit`(AI 부수익 진단기) 배너 활성(배지·제목·설명·CTA·`_blank`·`noopener`·가격표 없음)과 `coupangBanner` 활성(지정 제목·설명·배지·CTA·단축 링크·`target="_blank"`·`rel="noopener sponsored"`·공식 대가성 문구)이 **위아래로 겹침 없이** 표시 / 유료 템플릿형 `paidKit` 설정 시 제목·가격·혜택·고지 문구 노출(테스트 스텁) / `siteUrl` 메타 반영 / 활성화 상태 가로 스크롤 0(데스크톱·모바일 390px)
 - **레이아웃**: 데스크톱 1280px 초기·결과 가로 스크롤 0, 모바일 390px 초기·결과·6+6 결과 가로 스크롤 0(넘치는 요소 0), 모바일 표 카드형 전환, 선택 버튼 높이 48px
 - **안정성**: 전체 세션 콘솔 에러 0 · 페이지 에러 0 · 외부 네트워크 요청 0 · 로컬 리소스 로드 실패 0
 
@@ -191,9 +194,10 @@ python3 tests/verify.py
 
 1. `config.js`의 `siteUrl`에 배포 주소(`https://koreansumilim.github.io/baby-benefit-calc/`)를 반영했습니다.
 2. 이 폴더를 그대로 GitHub Pages(`koreansumilim/baby-benefit-calc`, `main` root)에 올렸습니다(`.nojekyll` 포함, 빌드 불필요).
-3. 배포 후 `python3 tests/verify.py`로 `siteUrl` 반영(canonical·og:image 절대 주소)과 114개 통과를 확인했습니다(2026-12-20 쿠팡 배너 활성 후 117개).
+3. 배포 후 `python3 tests/verify.py`로 `siteUrl` 반영(canonical·og:image 절대 주소)과 114개 통과를 확인했습니다(2026-12-20 쿠팡 배너 활성 후 117개 → AI 부수익 진단기 배너 연결 후 120개).
 4. 유료 시트·쿠팡 파트너스 준비가 끝나면 `config.js`의 `enabled`·`url`만 채우면 됩니다.
 5. **2026-12-20 쿠팡 파트너스 배너 활성·재배포**: 1팀(`@limsumi58`)이 `https://koreansumilim.github.io/baby-benefit-calc/`를 쿠팡 파트너스 웹사이트 목록에 등록하고 발급한 육아용품 단축 링크(코멧 퓨어 라이트 아기물티슈 캡형 120매×10팩)를 `coupangBanner`에 연결했습니다. 대가성 문구는 공식 문구 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」로 통일했습니다.
+6. **2026-12-20 AI 부수익 진단기 배너 연결·재배포**: 대표님 아이디어로 `paidKit` 슬롯을 `https://koreansumilim.github.io/ai-income-finder/`(AI 부수익 1분 진단기)로 활성화했습니다. 배지 `육아 중 부수익 루트`, 제목 `육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기`, CTA `1분 무료 진단 해보기`. 가격·혜택 칩은 비워 무료 진단 링크로 보이게 했고, `rel`을 `noopener`로 두었습니다. 진단기 배너가 쿠팡 파트너스 배너 위에 겹침 없이 쌓여 표시됩니다.
 
 ### 기준 변경 시 수정 지점
 

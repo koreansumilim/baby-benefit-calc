@@ -17,7 +17,7 @@
         6+6 부모육아휴직제 4,000 / 3,400 / 1,950·부부 5,870만 원 등)
      - DOM 입력 → 결과 카드/항목별 표/기간별 표/육아휴직 월별 표 일치
      - 결과 복사·링크 복사·공유 링크 재진입 복원
-     - config.js paidKit 기본 숨김 · coupangBanner 라이브 활성(공식 대가성 문구 포함) / 슬롯 활성화 시 노출
+     - config.js paidKit 라이브 활성(AI 부수익 진단기 연결) · coupangBanner 라이브 활성(공식 대가성 문구 포함) / 슬롯 활성화 시 노출
      - 모바일 390px · 데스크톱 1280px 가로 스크롤 0
      - 콘솔 에러 / 페이지 에러 / 외부 네트워크 요청 0
   3) 스크린샷(previews/landing.png, result.png, mobile.png 등)과 og.png를 저장하고
@@ -445,11 +445,18 @@ def main():
 
         with urllib.request.urlopen(base_url + "config.js", timeout=5) as r:
             config_js = r.read().decode("utf-8", "ignore")
-        check("config.paidKit_default",
-              "config.js paidKit 슬롯 기본 비활성(enabled:false) + title/url/ctaLabel 등 필드",
-              re.search(r"paidKit:\s*\{", config_js) is not None and "enabled: false" in config_js
-              and "육아 지원금·예방접종·가계부 올인원 시트" in config_js and "ctaLabel:" in config_js and "url: ''" in config_js,
-              "paidKit 슬롯 정의 확인")
+        kit_block_m = re.search(r"paidKit:\s*\{([\s\S]*?)\n\s*\}", config_js)
+        kit_block = kit_block_m.group(1) if kit_block_m else ""
+        check("config.paidKit_active",
+              "config.js paidKit 라이브 활성(enabled:true) + AI 부수익 진단기 배지·제목·설명·링크·CTA(가격표 없음)",
+              bool(kit_block) and "enabled: true" in kit_block
+              and "badge: '육아 중 부수익 루트'" in kit_block
+              and "title: '육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기'" in kit_block
+              and "description: '얼굴·인스타 공개 없이 집에서 시작할 수 있는 AI 부업 유형을 6문항 1분 진단으로 확인해 보세요.'" in kit_block
+              and "url: 'https://koreansumilim.github.io/ai-income-finder/'" in kit_block
+              and "ctaLabel: '1분 무료 진단 해보기'" in kit_block
+              and "9,900원" not in kit_block,
+              "paidKit → ai-income-finder 연결")
         cp_block_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
         cp_block = cp_block_m.group(1) if cp_block_m else ""
         official_disclosure = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
@@ -528,6 +535,18 @@ def main():
                         footerText: document.querySelector('.site-footer') ? document.querySelector('.site-footer').innerText.replace(/\\s+/g, ' ') : '',
                         slotKitHidden: document.getElementById('paid-kit-slot').hidden,
                         slotKitState: document.getElementById('paid-kit-slot').getAttribute('data-slot-state'),
+                        kitBadge: document.querySelector('.promo-kit .promo-badge') ? document.querySelector('.promo-kit .promo-badge').textContent : '',
+                        kitTitle: document.querySelector('.promo-kit .promo-title') ? document.querySelector('.promo-kit .promo-title').textContent : '',
+                        kitDesc: document.querySelector('.promo-kit .promo-desc') ? document.querySelector('.promo-kit .promo-desc').textContent : '',
+                        kitNote: document.querySelector('.promo-kit .promo-note') ? document.querySelector('.promo-kit .promo-note').textContent : '',
+                        kitPrice: document.querySelector('.promo-kit .promo-price') ? document.querySelector('.promo-kit .promo-price').textContent : '',
+                        kitBullets: document.querySelectorAll('.promo-kit .promo-bullets li').length,
+                        kitHref: document.getElementById('paid-kit-cta') ? document.getElementById('paid-kit-cta').getAttribute('href') : '',
+                        kitTarget: document.getElementById('paid-kit-cta') ? document.getElementById('paid-kit-cta').getAttribute('target') : '',
+                        kitRel: document.getElementById('paid-kit-cta') ? document.getElementById('paid-kit-cta').getAttribute('rel') : '',
+                        kitCta: document.getElementById('paid-kit-cta') ? document.getElementById('paid-kit-cta').textContent : '',
+                        kitRect: document.querySelector('.promo-kit') ? (() => { const r = document.querySelector('.promo-kit').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        cpRect: document.querySelector('.promo-coupang') ? (() => { const r = document.querySelector('.promo-coupang').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
                         slotCpHidden: document.getElementById('coupang-banner-slot').hidden,
                         slotCpState: document.getElementById('coupang-banner-slot').getAttribute('data-slot-state'),
                         cpTitle: document.querySelector('.promo-coupang .promo-title') ? document.querySelector('.promo-coupang .promo-title').textContent : '',
@@ -573,8 +592,22 @@ def main():
                   seo["sourceItems"] == 5 and "2026년 12월 20일" in seo["sourceText"] and "2026.12.3" in seo["sourceText"]
                   and "아이맞이지원금" in seo["sourceText"] and "제95조의3" in seo["sourceText"] and "기준일" in seo["footerText"],
                   f"출처 {seo['sourceItems']}건")
-            check("slots.default_paidkit_hidden", "paidKit 슬롯은 기본 설정에서 숨김(준비 중)",
-                  seo["slotKitHidden"] is True and seo["slotKitState"] == "off", "hidden=true")
+            check("slots.default_paidkit_active", "기본 설정에서 paidKit(AI 부수익 진단기) 배너 활성: 배지·제목·설명·CTA·링크(_blank/noopener) + 가격표 없음",
+                  seo["slotKitHidden"] is False and seo["slotKitState"] == "active"
+                  and seo["kitBadge"] == "육아 중 부수익 루트"
+                  and seo["kitTitle"] == "육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기"
+                  and seo["kitDesc"] == "얼굴·인스타 공개 없이 집에서 시작할 수 있는 AI 부업 유형을 6문항 1분 진단으로 확인해 보세요."
+                  and seo["kitNote"] == "무료 · 회원가입 없음 · 답변은 브라우저에만 저장"
+                  and seo["kitPrice"] == "" and seo["kitBullets"] == 0
+                  and seo["kitHref"] == "https://koreansumilim.github.io/ai-income-finder/"
+                  and seo["kitTarget"] == "_blank" and "noopener" in seo["kitRel"] and "sponsored" not in seo["kitRel"]
+                  and seo["kitCta"] == "1분 무료 진단 해보기",
+                  f"{seo['kitTitle']} · {seo['kitHref']}")
+            check("slots.default_banners_stack", "진단기 배너가 쿠팡 파트너스 배너 위에 겹침 없이 위아래로 표시(같은 너비·분리 간격)",
+                  seo["kitRect"] and seo["cpRect"] and seo["kitRect"]["bottom"] <= seo["cpRect"]["top"]
+                  and seo["kitRect"]["x"] == seo["cpRect"]["x"] and seo["kitRect"]["w"] == seo["cpRect"]["w"]
+                  and seo["kitRect"]["w"] == 1080 and seo["kitRect"]["h"] > 60 and seo["cpRect"]["h"] > 60,
+                  f"kit={seo['kitRect']} cp={seo['cpRect']}")
             check("slots.default_coupang_active", "기본 설정에서 쿠팡 파트너스 배너 활성: 지정 제목·설명·배지·CTA·단축 링크(_blank/sponsored) + 공식 대가성 문구",
                   seo["slotCpHidden"] is False and seo["slotCpState"] == "active"
                   and seo["cpBadge"] == "쿠팡 파트너스"
@@ -1060,6 +1093,12 @@ def main():
             page.locator("#result-card").screenshot(path=os.path.join(PREVIEWS, "result_66_full.png"))
             static_header(page, False)
 
+            # 기본 설정(진단기 배너 + 쿠팡 파트너스 배너) 하단 캡처
+            page.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+            hide_toast(page)
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(PREVIEWS, "slots_default.png"))
+
             # ================================================================
             # F. config.js 슬롯 활성화 테스트 (paidKit · coupangBanner)
             # ================================================================
@@ -1187,6 +1226,23 @@ def main():
             pm.evaluate("() => window.scrollTo(0, 0)")
             pm.wait_for_timeout(100)
             pm.screenshot(path=os.path.join(PREVIEWS, "mobile_full.png"), full_page=True)
+            mob_banners = pm.evaluate(
+                """() => {
+                    const k = document.querySelector('.promo-kit'); const c = document.querySelector('.promo-coupang');
+                    if (!k || !c) return null;
+                    const kr = k.getBoundingClientRect(); const cr = c.getBoundingClientRect();
+                    return { kitBottom: Math.round(kr.bottom), kitW: Math.round(kr.width), kitH: Math.round(kr.height),
+                             cpTop: Math.round(cr.top), cpW: Math.round(cr.width),
+                             kitHref: document.querySelector('#paid-kit-cta').getAttribute('href'),
+                             cpHref: document.querySelector('#coupang-cta').getAttribute('href') };
+                }"""
+            )
+            check("slots.mobile_stack", "모바일 390px: 진단기 배너·쿠팡 배너가 겹침 없이 위아래로 쌓이고 링크 유지",
+                  mob_banners and mob_banners["kitBottom"] <= mob_banners["cpTop"] and mob_banners["kitW"] == mob_banners["cpW"]
+                  and mob_banners["kitW"] == 360 and mob_banners["kitH"] > 100
+                  and mob_banners["kitHref"] == "https://koreansumilim.github.io/ai-income-finder/"
+                  and mob_banners["cpHref"] == "https://link.coupang.com/a/jB68aTwTvw",
+                  f"{mob_banners}")
             ctx_m.close()
 
             # ================================================================
@@ -1195,7 +1251,7 @@ def main():
             make_og_image(browser, os.path.join(PREVIEWS, "og.png"))
             check("preview.og", "OG 공유 이미지 previews/og.png 생성(1200x630)", os.path.exists(os.path.join(PREVIEWS, "og.png")) and os.path.getsize(os.path.join(PREVIEWS, "og.png")) > 5000,
                   f"{os.path.getsize(os.path.join(PREVIEWS, 'og.png'))} bytes")
-            for f in ["landing.png", "result.png", "result_full.png", "result_66_full.png", "mobile.png", "mobile_landing.png", "mobile_full.png", "slots_active.png"]:
+            for f in ["landing.png", "result.png", "result_full.png", "result_66_full.png", "mobile.png", "mobile_landing.png", "mobile_full.png", "slots_default.png", "slots_active.png"]:
                 fp = os.path.join(PREVIEWS, f)
                 check(f"preview.{f}", f"스크린샷 previews/{f} 저장", os.path.exists(fp) and os.path.getsize(fp) > 5000,
                       f"{os.path.getsize(fp) if os.path.exists(fp) else 0} bytes")

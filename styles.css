@@ -1003,6 +1003,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .promo-price { font-family: var(--font-serif); font-size: 24px; font-weight: 900; color: var(--primary); }
 .promo-price-note { font-size: 11.5px; color: var(--muted); max-width: 15em; }
 .promo-image { flex: none; width: 120px; height: 90px; object-fit: cover; border-radius: 14px; }
+.promo-kit { background: linear-gradient(160deg, #F7F4FF, #EEF8F3); border-color: var(--lav-line); }
+.promo-kit .promo-badge { background: var(--lav-bg); color: var(--lav-ink); }
 .promo-coupang { background: linear-gradient(160deg, #F5FAFF, #EAF3FF); border-color: var(--sky-line); }
 
 /* ------------------------------ Footer ------------------------------ */

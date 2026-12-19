@@ -8,9 +8,9 @@
         를 넣으면 canonical·og:url·og:image와 "결과 링크 복사"가 절대 주소로 바뀝니다.
         비워 두면 현재 접속 주소를 그대로 사용합니다.
 
-   2) 유료 상품 슬롯 — paidKit
-      - enabled: true + url 입력 시 페이지 하단에 「육아 지원금·예방접종·가계부
-        올인원 시트」 판매 카드가 바로 표시됩니다.
+   2) 연결 배너 슬롯 — paidKit
+      - enabled: true + url 입력 시 페이지 하단에 「AI 부수익 1분 진단기」로
+        이어지는 안내 카드가 바로 표시됩니다.
       - url이 비어 있거나 enabled: false이면 슬롯은 숨김 상태로 유지됩니다.
 
    3) 쿠팡 파트너스 배너 슬롯 — coupangBanner
@@ -29,18 +29,19 @@ window.BABY_CALC_CONFIG = {
   /* 배포 주소 (예: https://아이디.github.io/baby-benefit-calc/). 비워 두면 현재 주소 사용 */
   siteUrl: 'https://koreansumilim.github.io/baby-benefit-calc/',
 
-  /* 유료 「육아 지원금·예방접종·가계부 올인원 시트」 연결 슬롯 */
+  /* AI 부수익 1분 진단기 연결 배너 슬롯 (2026-12-20 라이브 활성 — 육아지원금 계산 후 6문항 무료 진단으로 연결) */
   paidKit: {
-    enabled: false,
-    badge: '유료 템플릿 · 준비 중',
-    title: '육아 지원금·예방접종·가계부 올인원 시트',
-    description: '받을 수 있는 지원금 신청 일정, 예방접종 기록, 육아 가계부를 한 파일에서 관리하는 구글 시트 템플릿이에요.',
-    bullets: ['월별 지원금 입금 체크', '예방접종·검진 일정', '육아 가계부 요약'],
-    priceLabel: '9,900원',
-    priceNote: '출시 기념가 · 가격은 달라질 수 있어요',
-    ctaLabel: '올인원 시트 미리보기',
-    url: '',
-    note: '결제는 연결한 판매 페이지에서 이루어집니다.'
+    enabled: true,
+    badge: '육아 중 부수익 루트',
+    title: '육아하면서 하루 1시간, 나에게 맞는 AI 부수익 루트 찾기',
+    description: '얼굴·인스타 공개 없이 집에서 시작할 수 있는 AI 부업 유형을 6문항 1분 진단으로 확인해 보세요.',
+    bullets: [],
+    priceLabel: '',
+    priceNote: '',
+    ctaLabel: '1분 무료 진단 해보기',
+    url: 'https://koreansumilim.github.io/ai-income-finder/',
+    note: '무료 · 회원가입 없음 · 답변은 브라우저에만 저장',
+    rel: 'noopener'
   },
 
   /* 쿠팡 파트너스 육아템 배너 슬롯 (2026-12-20 라이브 활성 — 1팀 웹사이트 등록·육아용품 단축 링크 연결) */

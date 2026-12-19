@@ -43,15 +43,15 @@ window.BABY_CALC_CONFIG = {
     note: '결제는 연결한 판매 페이지에서 이루어집니다.'
   },
 
-  /* 쿠팡 파트너스 육아템 배너 슬롯 */
+  /* 쿠팡 파트너스 육아템 배너 슬롯 (2026-12-20 라이브 활성 — 1팀 웹사이트 등록·육아용품 단축 링크 연결) */
   coupangBanner: {
-    enabled: false,
+    enabled: true,
     badge: '쿠팡 파트너스',
-    title: '출산·육아 필수템 모아보기',
-    description: '출산 준비물부터 육아용품까지, 부모들이 많이 찾는 육아템을 한눈에 확인해 보세요.',
+    title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기',
+    description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템',
     imageUrl: '',
     ctaLabel: '쿠팡에서 보기',
-    url: '',
-    disclosure: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.'
+    url: 'https://link.coupang.com/a/jB68aTwTvw',
+    disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   }
 };

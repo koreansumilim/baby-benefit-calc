@@ -5,7 +5,7 @@
 
 - 기준일: **2026년 12월 20일**
 - 배포 주소: https://koreansumilim.github.io/baby-benefit-calc/ (GitHub Pages · `main` root)
-- 상태: 제작·로컬 Playwright 전수 검증 완료 (114/114 통과) · GitHub Pages 공개 배포
+- 상태: 제작·로컬 Playwright 전수 검증 완료 (117/117 통과) · GitHub Pages 공개 배포 · 쿠팡 파트너스 배너 라이브 활성(2026-12-20)
 
 ---
 
@@ -18,7 +18,7 @@
 | 내역표 | 항목별 총액 표(첫만남이용권·부모급여·아동수당·아이맞이지원금·아동기본수당·가정보육 가산금·육아휴직 급여), 기간별 월 지원금 표(0세·1세·2~12세), 육아휴직 월별 급여 표(일반·6+6) |
 | 참고 안내 | 요구된 참고용 안내 문구 + 공식 링크(복지로·고용24·정부24·아이사랑·국민행복카드) + 출처 5건 |
 | 공유 | **결과 복사**(맘카페·단톡방 붙여넣기용 텍스트 + 해시태그 + 링크), **결과 링크 복사**(입력값을 쿼리스트링으로 담아 재진입 시 완전 복원), 지원 기기에서 네이티브 공유 |
-| 수익 연결 슬롯 | `config.js`의 `paidKit`(육아 지원금·예방접종·가계부 올인원 시트) · `coupangBanner`(쿠팡 파트너스 육아템 배너) — 기본 숨김, `enabled:true` + `url`만 넣으면 바로 노출 |
+| 수익 연결 슬롯 | `config.js`의 `paidKit`(육아 지원금·예방접종·가계부 올인원 시트, 기본 숨김) · `coupangBanner`(쿠팡 파트너스 육아템 배너 — **2026-12-20 라이브 활성**, 공식 대가성 문구 포함) |
 | SEO | 네이버·구글용 `<title>`·meta description·keywords, OG/Twitter 카드, JSON-LD `FAQPage` 10문항 + `WebApplication`, FAQ 10문항 화면 일치, `previews/og.png`(1200×630), `robots.txt` |
 | UI | 소프트 아이보리 바탕(`#FCFBF8`)에 피치(`#FFF1EB`/`#D96B43`)·민트(`#EAF7F2`/`#1F7A62`)·라벤더(`#F2EEFF`/`#6750A4`)·버터(`#FFF8E6`)·스카이(`#ECF5FF`) 파스텔 멀티컬러를 분산한 디자인(포인트 딥 인디고 `#2E3550`, 텍스트 대비 4.5:1 이상), 모바일 390px 가로 스크롤 0(표는 카드형으로 쌓임), 데스크톱 1280px 정상 |
 
@@ -44,7 +44,7 @@ projects/baby-benefit-calc/
 │   └── og.png              OG 공유 이미지(1200×630)
 └── tests/
     ├── verify.py       로컬 HTTP 서버 + Playwright headless Chromium 전수 검증
-    └── report.json     최근 검증 결과(114/114 통과)
+    └── report.json     최근 검증 결과(117/117 통과)
 ```
 
 ---
@@ -133,18 +133,18 @@ paidKit: {
 
 ```js
 coupangBanner: {
-  enabled: true,
+  enabled: true,                       // false → 숨김
   badge: '쿠팡 파트너스',
-  title: '출산·육아 필수템 모아보기',
-  description: '출산 준비물부터 육아용품까지, 부모들이 많이 찾는 육아템을 한눈에 확인해 보세요.',
+  title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기',
+  description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템',
   imageUrl: '',                       // 선택: 배너 이미지 주소(로컬 파일 가능)
   ctaLabel: '쿠팡에서 보기',
-  url: 'https://link.coupang.com/a/...',   // 파트너스 딥링크
-  disclosure: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.'
+  url: 'https://link.coupang.com/a/jB68aTwTvw',   // 파트너스 단축 링크(1팀 발급)
+  disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
 }
 ```
 
-→ 배너 하단에 파트너스 고지 문구가 함께 노출됩니다. (쿠팡 파트너스 운영 정책상 고지 문구는 지우지 마세요.)
+→ 배너 하단에 파트너스 고지 문구가 함께 노출됩니다. (쿠팡 파트너스 운영 정책상 고지 문구는 지우지 마세요. 공식 문구는 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」입니다.)
 
 ### 3-3. 배포 주소 연결
 
@@ -169,9 +169,9 @@ python3 tests/verify.py
 # → tests/report.json 갱신, previews/*.png 재생성, 실패 시 exit code 1
 ```
 
-### 검증 항목 (114개 · 최근 결과 114/114 통과)
+### 검증 항목 (117개 · 최근 결과 117/117 통과)
 
-- **정적/SEO**: title·description·keywords·OG·Twitter·canonical·viewport·h1 / JSON-LD `FAQPage` 10문항(Question·Answer 구조 유효)·`WebApplication` / 화면 FAQ 10문항과 JSON-LD 일치 / 요구된 참고 안내 문구 정확 일치 / 공식 링크 5개 / 출처 5건·기준일 / `config.js` 기본 슬롯 비활성 / `robots.txt`
+- **정적/SEO**: title·description·keywords·OG·Twitter·canonical·viewport·h1 / `google-site-verification` 메타 보존 / JSON-LD `FAQPage` 10문항(Question·Answer 구조 유효)·`WebApplication` / 화면 FAQ 10문항과 JSON-LD 일치 / 요구된 참고 안내 문구 정확 일치 / 공식 링크 5개 / 출처 5건·기준일 / `config.js` coupangBanner 라이브 활성 + 공식 대가성 문구 통일 / `robots.txt`
 - **계산 정확도(원 단위 오차 0)**: 44개 케이스
   - 개편: 기본지역 첫째 4,840만·둘째 5,040만·셋째 5,340만, 우대지역 6,900만·7,100만·7,400만, 어린이집 4,120만·6,180만, 2027.03 출생 차액 정산 안내, 2027.07 출생 안내 구분
   - 현행: 2026.12 첫째 가정양육 3,560만, 둘째 3,660만, 어린이집 현금 2,059.2만(0세 현금 41.6만/월), 비수도권 3,638만, 인구감소지역 우대 3,716만·특별 3,872만
@@ -181,7 +181,7 @@ python3 tests/verify.py
   - 회계 검산: 버킷 합=총액, 기간별 합=월 지원금, 항목별 합=총액, 현금+비현금=총액 (44건 모두 일치)
 - **DOM E2E**: 입력 변경 즉시 재계산, 지역 선택지 자동 전환(개편 2개 ↔ 현행 4개), 출산 전/태어났어요 필드 전환, 어린이집 차감 문구, 1~6월 출생 안내, 육아휴직 1명·6+6 월별 표(행 수·1/3/4/6/7/12개월차 금액·적용 기준·합계), 빠른 선택 칩, 초기화, 첫만남 미수령 체크, 6+6 요건 미충족 안내
 - **공유**: 결과 복사(클립보드 텍스트에 총액·버킷·기간별·해시태그·링크 포함 + 토스트), 결과 링크 복사(쿼리스트링 URL), 링크 재진입 시 입력값·결과 완전 복원(5,970만원 케이스)
-- **슬롯**: 기본 숨김 / `paidKit`·`coupangBanner` 활성화 시 제목·가격·혜택·고지 문구·`target="_blank"`·`rel="noopener sponsored"` 노출 / `siteUrl` 메타 반영 / 활성화 상태 가로 스크롤 0
+- **슬롯**: `paidKit` 기본 숨김 / 기본 설정에서 `coupangBanner` 활성(지정 제목·설명·배지·CTA·단축 링크·`target="_blank"`·`rel="noopener sponsored"`·공식 대가성 문구) / `paidKit`·`coupangBanner` 활성화 시 제목·가격·혜택·고지 문구 노출 / `siteUrl` 메타 반영 / 활성화 상태 가로 스크롤 0
 - **레이아웃**: 데스크톱 1280px 초기·결과 가로 스크롤 0, 모바일 390px 초기·결과·6+6 결과 가로 스크롤 0(넘치는 요소 0), 모바일 표 카드형 전환, 선택 버튼 높이 48px
 - **안정성**: 전체 세션 콘솔 에러 0 · 페이지 에러 0 · 외부 네트워크 요청 0 · 로컬 리소스 로드 실패 0
 
@@ -191,8 +191,9 @@ python3 tests/verify.py
 
 1. `config.js`의 `siteUrl`에 배포 주소(`https://koreansumilim.github.io/baby-benefit-calc/`)를 반영했습니다.
 2. 이 폴더를 그대로 GitHub Pages(`koreansumilim/baby-benefit-calc`, `main` root)에 올렸습니다(`.nojekyll` 포함, 빌드 불필요).
-3. 배포 후 `python3 tests/verify.py`로 `siteUrl` 반영(canonical·og:image 절대 주소)과 114개 통과를 확인했습니다.
+3. 배포 후 `python3 tests/verify.py`로 `siteUrl` 반영(canonical·og:image 절대 주소)과 114개 통과를 확인했습니다(2026-12-20 쿠팡 배너 활성 후 117개).
 4. 유료 시트·쿠팡 파트너스 준비가 끝나면 `config.js`의 `enabled`·`url`만 채우면 됩니다.
+5. **2026-12-20 쿠팡 파트너스 배너 활성·재배포**: 1팀(`@limsumi58`)이 `https://koreansumilim.github.io/baby-benefit-calc/`를 쿠팡 파트너스 웹사이트 목록에 등록하고 발급한 육아용품 단축 링크(코멧 퓨어 라이트 아기물티슈 캡형 120매×10팩)를 `coupangBanner`에 연결했습니다. 대가성 문구는 공식 문구 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」로 통일했습니다.
 
 ### 기준 변경 시 수정 지점
 

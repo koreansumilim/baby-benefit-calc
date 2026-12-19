@@ -17,7 +17,7 @@
         6+6 부모육아휴직제 4,000 / 3,400 / 1,950·부부 5,870만 원 등)
      - DOM 입력 → 결과 카드/항목별 표/기간별 표/육아휴직 월별 표 일치
      - 결과 복사·링크 복사·공유 링크 재진입 복원
-     - config.js paidKit · coupangBanner 슬롯 기본 숨김 / 활성화 시 노출
+     - config.js paidKit 기본 숨김 · coupangBanner 라이브 활성(공식 대가성 문구 포함) / 슬롯 활성화 시 노출
      - 모바일 390px · 데스크톱 1280px 가로 스크롤 0
      - 콘솔 에러 / 페이지 에러 / 외부 네트워크 요청 0
   3) 스크린샷(previews/landing.png, result.png, mobile.png 등)과 og.png를 저장하고
@@ -439,6 +439,9 @@ def main():
         with urllib.request.urlopen(base_url, timeout=5) as r:
             html = r.read().decode("utf-8", "ignore")
         check("server.serves", "로컬 HTTP 서버가 index.html 서빙", "2027 육아·출산 지원금 계산기" in html and 'id="calc-form"' in html, base_url)
+        check("static.google_site_verification", "index.html google-site-verification 메타 태그 보존",
+              '<meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />' in html,
+              "mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0")
 
         with urllib.request.urlopen(base_url + "config.js", timeout=5) as r:
             config_js = r.read().decode("utf-8", "ignore")
@@ -447,10 +450,26 @@ def main():
               re.search(r"paidKit:\s*\{", config_js) is not None and "enabled: false" in config_js
               and "육아 지원금·예방접종·가계부 올인원 시트" in config_js and "ctaLabel:" in config_js and "url: ''" in config_js,
               "paidKit 슬롯 정의 확인")
-        check("config.coupang_default",
-              "config.js coupangBanner 슬롯 기본 비활성(enabled:false) + disclosure 문구",
-              re.search(r"coupangBanner:\s*\{", config_js) is not None and "쿠팡 파트너스" in config_js and "disclosure:" in config_js and "ctaLabel:" in config_js,
-              "coupangBanner 슬롯 정의 확인")
+        cp_block_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
+        cp_block = cp_block_m.group(1) if cp_block_m else ""
+        official_disclosure = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+        check("config.coupang_active",
+              "config.js coupangBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·CTA + 공식 대가성 문구",
+              bool(cp_block) and "enabled: true" in cp_block
+              and "title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기'" in cp_block
+              and "description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템'" in cp_block
+              and "url: 'https://link.coupang.com/a/jB68aTwTvw'" in cp_block
+              and "ctaLabel: '쿠팡에서 보기'" in cp_block
+              and ("disclosure: '" + official_disclosure + "'") in cp_block,
+              "coupangBanner 활성 · 공식 문구 일치")
+        with urllib.request.urlopen(base_url + "app.js", timeout=5) as r:
+            app_js = r.read().decode("utf-8", "ignore")
+        check("content.coupang_disclosure_unified",
+              "쿠팡 파트너스 대가성 문구가 공식 문구로 통일(index.html·app.js·config.js에 옛 문구 없음)",
+              official_disclosure in config_js and "이 페이지는 쿠팡 파트너스" not in config_js
+              and "이 페이지는 쿠팡 파트너스" not in app_js and "이 페이지는 쿠팡 파트너스" not in html
+              and config_js.count("disclosure:") == 1,
+              official_disclosure)
         check("config.siteUrl_deploy",
               "config.js siteUrl이 배포 주소(koreansumilim.github.io/baby-benefit-calc/)로 설정됨",
               re.search(r"siteUrl:\s*'https://koreansumilim\.github\.io/baby-benefit-calc/'", config_js) is not None,
@@ -508,7 +527,18 @@ def main():
                         sourceText: document.querySelector('#sources') ? document.querySelector('#sources').innerText.replace(/\\s+/g, ' ') : '',
                         footerText: document.querySelector('.site-footer') ? document.querySelector('.site-footer').innerText.replace(/\\s+/g, ' ') : '',
                         slotKitHidden: document.getElementById('paid-kit-slot').hidden,
-                        slotCpHidden: document.getElementById('coupang-banner-slot').hidden
+                        slotKitState: document.getElementById('paid-kit-slot').getAttribute('data-slot-state'),
+                        slotCpHidden: document.getElementById('coupang-banner-slot').hidden,
+                        slotCpState: document.getElementById('coupang-banner-slot').getAttribute('data-slot-state'),
+                        cpTitle: document.querySelector('.promo-coupang .promo-title') ? document.querySelector('.promo-coupang .promo-title').textContent : '',
+                        cpDesc: document.querySelector('.promo-coupang .promo-desc') ? document.querySelector('.promo-coupang .promo-desc').textContent : '',
+                        cpBadge: document.querySelector('.promo-coupang .promo-badge') ? document.querySelector('.promo-coupang .promo-badge').textContent : '',
+                        cpHref: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').getAttribute('href') : '',
+                        cpTarget: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').getAttribute('target') : '',
+                        cpRel: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').getAttribute('rel') : '',
+                        cpCta: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').textContent : '',
+                        cpDisclosure: document.querySelector('#coupang-disclosure') ? document.querySelector('#coupang-disclosure').textContent : '',
+                        cpHtml: document.getElementById('coupang-banner-slot').innerHTML
                     };
                 }"""
             )
@@ -543,8 +573,18 @@ def main():
                   seo["sourceItems"] == 5 and "2026년 12월 20일" in seo["sourceText"] and "2026.12.3" in seo["sourceText"]
                   and "아이맞이지원금" in seo["sourceText"] and "제95조의3" in seo["sourceText"] and "기준일" in seo["footerText"],
                   f"출처 {seo['sourceItems']}건")
-            check("slots.default_hidden", "paidKit·coupangBanner 슬롯은 기본 설정에서 숨김",
-                  seo["slotKitHidden"] is True and seo["slotCpHidden"] is True, "hidden=true")
+            check("slots.default_paidkit_hidden", "paidKit 슬롯은 기본 설정에서 숨김(준비 중)",
+                  seo["slotKitHidden"] is True and seo["slotKitState"] == "off", "hidden=true")
+            check("slots.default_coupang_active", "기본 설정에서 쿠팡 파트너스 배너 활성: 지정 제목·설명·배지·CTA·단축 링크(_blank/sponsored) + 공식 대가성 문구",
+                  seo["slotCpHidden"] is False and seo["slotCpState"] == "active"
+                  and seo["cpBadge"] == "쿠팡 파트너스"
+                  and seo["cpTitle"] == "육아맘 필수 준비물 · 아기 물티슈 바로 보기"
+                  and seo["cpDesc"] == "코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템"
+                  and seo["cpHref"] == "https://link.coupang.com/a/jB68aTwTvw"
+                  and seo["cpTarget"] == "_blank" and "noopener" in seo["cpRel"] and "sponsored" in seo["cpRel"]
+                  and seo["cpCta"] == "쿠팡에서 보기"
+                  and seo["cpDisclosure"] == official_disclosure,
+                  f"{seo['cpTitle']} · {seo['cpHref']}")
 
             # ---- 초기 화면/폼 기본값 ----
             init = page.evaluate(
@@ -1028,7 +1068,7 @@ def main():
               siteName: '2027 육아·출산 지원금 계산기',
               siteUrl: 'https://example.github.io/baby-benefit-calc/',
               paidKit: { enabled: true, badge: '유료 템플릿', title: '육아 지원금·예방접종·가계부 올인원 시트', description: '테스트 설명', bullets: ['월별 지원금 입금 체크','예방접종·검진 일정'], priceLabel: '9,900원', priceNote: '출시 기념가', ctaLabel: '올인원 시트 미리보기', url: 'https://example.com/kit', note: '결제는 판매 페이지에서' },
-              coupangBanner: { enabled: true, badge: '쿠팡 파트너스', title: '출산·육아 필수템 모아보기', description: '테스트 배너 설명', imageUrl: '', ctaLabel: '쿠팡에서 보기', url: 'https://link.coupang.com/example', disclosure: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.' }
+              coupangBanner: { enabled: true, badge: '쿠팡 파트너스', title: '출산·육아 필수템 모아보기', description: '테스트 배너 설명', imageUrl: '', ctaLabel: '쿠팡에서 보기', url: 'https://link.coupang.com/example', disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' }
             };
             """
             ctx_cfg = browser.new_context(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
@@ -1070,7 +1110,7 @@ def main():
             check("slots.coupang_active", "config.js coupangBanner 활성화 시 배너 + 파트너스 고지 문구 + sponsored 링크 노출",
                   not cfg["cpHidden"] and cfg["cpState"] == "active" and cfg["cpTitle"] == "출산·육아 필수템 모아보기"
                   and cfg["cpHref"] == "https://link.coupang.com/example" and cfg["cpTarget"] == "_blank" and "sponsored" in cfg["cpRel"]
-                  and "쿠팡 파트너스 활동의 일환" in cfg["cpDisclosure"],
+                  and cfg["cpDisclosure"] == "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
                   cfg["cpDisclosure"][:40] + "…")
             check("config.siteUrl_meta", "siteUrl 설정 시 canonical·og:url·og:image·JSON-LD url 절대 주소로 반영",
                   cfg["canonical"] == "https://example.github.io/baby-benefit-calc/" and cfg["ogUrl"] == "https://example.github.io/baby-benefit-calc/"

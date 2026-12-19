@@ -176,22 +176,27 @@ def make_og_image(browser, path):
     """1200x630 Open Graph 공유 카드 이미지 생성 (브라우저 렌더링)"""
     html = """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { width: 1200px; height: 630px; overflow: hidden; font-family: "Noto Sans CJK KR", sans-serif; background: #F4F8F6; }
+      body { width: 1200px; height: 630px; overflow: hidden; font-family: "Noto Sans CJK KR", sans-serif; background: #FCFBF8; }
       .wrap { position: relative; width: 100%; height: 100%; padding: 60px 72px; display: flex; flex-direction: column; justify-content: space-between;
-        background: radial-gradient(700px 420px at 96% 0%, #BEE3D5, transparent 65%), radial-gradient(600px 380px at 0% 100%, #CFE9DD, transparent 65%), linear-gradient(140deg, #FAFDFB, #E3F1EB); }
-      .brand { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 26px; color: #14231E; }
-      .mark { width: 56px; height: 56px; border-radius: 15px; background: #1F6E58; display: flex; align-items: center; justify-content: center; }
-      .eyebrow { display: inline-block; margin-top: 16px; padding: 10px 20px; border-radius: 999px; background: #FCFEFD; border: 1px solid #D2E4DC; color: #175342; font-weight: 800; font-size: 22px; }
-      h1 { font-family: "Noto Serif CJK KR", serif; font-weight: 900; font-size: 68px; line-height: 1.22; letter-spacing: -3px; color: #14231E; margin-top: 18px; }
-      h1 em { font-style: normal; color: #175342; }
-      p.sub { margin-top: 16px; font-size: 26px; color: #33443E; font-weight: 600; }
+        background: radial-gradient(620px 420px at 96% 0%, #FFD8C6, transparent 65%), radial-gradient(580px 400px at 0% 100%, #BFE8D8, transparent 65%), radial-gradient(620px 420px at 54% 0%, #DDD3FA, transparent 68%), linear-gradient(140deg, #FFFDFB, #F7F2EA); }
+      .brand { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 26px; color: #1E2433; }
+      .mark { width: 56px; height: 56px; border-radius: 15px; background: #2E3550; display: flex; align-items: center; justify-content: center; }
+      .eyebrow { display: inline-block; margin-top: 16px; padding: 10px 20px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7DFD2; color: #2E3550; font-weight: 800; font-size: 22px; }
+      h1 { font-family: "Noto Serif CJK KR", serif; font-weight: 900; font-size: 68px; line-height: 1.22; letter-spacing: -3px; color: #1E2433; margin-top: 18px; }
+      h1 em { font-style: normal; color: #2E3550; background: linear-gradient(90deg, #FFD3BF, #D9CEF8); background-repeat: no-repeat; background-size: 100% 36%; background-position: 0 90%; padding: 0 6px; border-radius: 4px; }
+      p.sub { margin-top: 16px; font-size: 26px; color: #3A4254; font-weight: 600; }
       .chips { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-      .chips span { font-size: 20px; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: #FCFEFD; border: 1px solid #C9DDD4; color: #33443E; }
-      .num { position: absolute; right: 64px; top: 36px; font-family: "Noto Serif CJK KR", serif; font-size: 132px; font-weight: 900; color: rgba(31,110,88,0.16); letter-spacing: -5px; }
+      .chips span { font-size: 20px; font-weight: 700; padding: 9px 18px; border-radius: 999px; border: 1px solid #EAE4D9; background: #FFFFFF; color: #3A4254; }
+      .chips span:nth-child(1) { background: #FFF1EB; border-color: #F6D5C6; color: #A6441E; }
+      .chips span:nth-child(2) { background: #EAF7F2; border-color: #C2E3D7; color: #17614E; }
+      .chips span:nth-child(3) { background: #FFF8E6; border-color: #EFDFB7; color: #755310; }
+      .chips span:nth-child(4) { background: #F2EEFF; border-color: #D8CFF5; color: #56418E; }
+      .chips span:nth-child(5) { background: #ECF5FF; border-color: #C6DBF5; color: #1F548C; }
+      .num { position: absolute; right: 64px; top: 36px; font-family: "Noto Serif CJK KR", serif; font-size: 132px; font-weight: 900; color: rgba(46,53,80,0.10); letter-spacing: -5px; }
     </style></head><body><div class="wrap">
       <div class="num">2027</div>
       <div>
-        <div class="brand"><span class="mark"><svg width="38" height="38" viewBox="0 0 48 48"><path d="M24 37V23" stroke="#F2FBF7" stroke-width="4.5" stroke-linecap="round"/><path d="M24 24.5c0-6.8 5-11 12-11 0 6.8-4.4 11.8-12 11Z" fill="#F2FBF7"/><path d="M24 30c0-6-4.2-10.2-11-10.2 0 6 4.2 10.2 11 10.2Z" fill="#8FD6BC"/></svg></span>육아지원금 계산기</div>
+        <div class="brand"><span class="mark"><svg width="38" height="38" viewBox="0 0 48 48"><path d="M24 37V23" stroke="#FFF8F0" stroke-width="4.5" stroke-linecap="round"/><path d="M24 24.5c0-6.8 5-11 12-11 0 6.8-4.4 11.8-12 11Z" fill="#FFF8F0"/><path d="M24 30c0-6-4.2-10.2-11-10.2 0 6 4.2 10.2 11 10.2Z" fill="#F7B99B"/></svg></span>육아지원금 계산기</div>
         <div class="eyebrow">2027 육아·출산 지원금 모의계산 · 무료</div>
         <h1>2027년 우리 아이,<br>정부 지원금 <em>얼마나</em> 받을까?</h1>
         <p class="sub">아이맞이지원금 · 아동기본수당 · 첫만남이용권 · 부모급여 · 아동수당 · 육아휴직 급여</p>

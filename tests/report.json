@@ -2,9 +2,9 @@
   "project": "projects/baby-benefit-calc",
   "title": "2027 육아·출산 지원금 & 육아휴직 급여 모의계산기",
   "policy_standard_date": "2026-12-20",
-  "started_at": "2026-12-20T00:44:22+09:00",
-  "finished_at": "2026-12-20T00:44:32+09:00",
-  "base_url": "http://127.0.0.1:54573/",
+  "started_at": "2026-12-20T00:56:02+09:00",
+  "finished_at": "2026-12-20T00:56:12+09:00",
+  "base_url": "http://127.0.0.1:59307/",
   "summary": {
     "total": 114,
     "passed": 114,
@@ -15,7 +15,7 @@
       "id": "server.serves",
       "name": "로컬 HTTP 서버가 index.html 서빙",
       "ok": true,
-      "detail": "http://127.0.0.1:54573/"
+      "detail": "http://127.0.0.1:59307/"
     },
     {
       "id": "config.paidKit_default",
@@ -621,55 +621,55 @@
       "id": "preview.og",
       "name": "OG 공유 이미지 previews/og.png 생성(1200x630)",
       "ok": true,
-      "detail": "338665 bytes"
+      "detail": "364912 bytes"
     },
     {
       "id": "preview.landing.png",
       "name": "스크린샷 previews/landing.png 저장",
       "ok": true,
-      "detail": "304880 bytes"
+      "detail": "417175 bytes"
     },
     {
       "id": "preview.result.png",
       "name": "스크린샷 previews/result.png 저장",
       "ok": true,
-      "detail": "168384 bytes"
+      "detail": "175251 bytes"
     },
     {
       "id": "preview.result_full.png",
       "name": "스크린샷 previews/result_full.png 저장",
       "ok": true,
-      "detail": "235119 bytes"
+      "detail": "239679 bytes"
     },
     {
       "id": "preview.result_66_full.png",
       "name": "스크린샷 previews/result_66_full.png 저장",
       "ok": true,
-      "detail": "261251 bytes"
+      "detail": "265595 bytes"
     },
     {
       "id": "preview.mobile.png",
       "name": "스크린샷 previews/mobile.png 저장",
       "ok": true,
-      "detail": "179329 bytes"
+      "detail": "187094 bytes"
     },
     {
       "id": "preview.mobile_landing.png",
       "name": "스크린샷 previews/mobile_landing.png 저장",
       "ok": true,
-      "detail": "426095 bytes"
+      "detail": "576572 bytes"
     },
     {
       "id": "preview.mobile_full.png",
       "name": "스크린샷 previews/mobile_full.png 저장",
       "ok": true,
-      "detail": "2727609 bytes"
+      "detail": "3141917 bytes"
     },
     {
       "id": "preview.slots_active.png",
       "name": "스크린샷 previews/slots_active.png 저장",
       "ok": true,
-      "detail": "164009 bytes"
+      "detail": "155462 bytes"
     },
     {
       "id": "console.errors0",

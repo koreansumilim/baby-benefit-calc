@@ -459,23 +459,34 @@ def main():
               "paidKit → ai-income-finder 연결")
         cp_block_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
         cp_block = cp_block_m.group(1) if cp_block_m else ""
+        cm_block_m = re.search(r"coupangMidBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
+        cm_block = cm_block_m.group(1) if cm_block_m else ""
         official_disclosure = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+        check("config.coupang_mid_active",
+              "config.js coupangMidBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·CTA + 공식 대가성 문구",
+              bool(cm_block) and "enabled: true" in cm_block
+              and "title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기'" in cm_block
+              and "description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템'" in cm_block
+              and "url: 'https://link.coupang.com/a/jB68aTwTvw'" in cm_block
+              and "ctaLabel: '쿠팡에서 보기'" in cm_block
+              and ("disclosure: '" + official_disclosure + "'") in cm_block,
+              "coupangMidBanner → 물티슈")
         check("config.coupang_active",
               "config.js coupangBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·CTA + 공식 대가성 문구",
               bool(cp_block) and "enabled: true" in cp_block
-              and "title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기'" in cp_block
-              and "description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템'" in cp_block
-              and "url: 'https://link.coupang.com/a/jB68aTwTvw'" in cp_block
+              and "title: '목욕 시간이 편해지는 육아템 · 아토팜 탑투토 워시'" in cp_block
+              and "description: '아토팜 탑투토 워시 460ml — 아기 목욕 시간에 부담 없는 순한 세정제'" in cp_block
+              and "url: 'https://link.coupang.com/a/jB7nvyfiEK'" in cp_block
               and "ctaLabel: '쿠팡에서 보기'" in cp_block
               and ("disclosure: '" + official_disclosure + "'") in cp_block,
-              "coupangBanner 활성 · 공식 문구 일치")
+              "coupangBanner → 아토팜 워시")
         with urllib.request.urlopen(base_url + "app.js", timeout=5) as r:
             app_js = r.read().decode("utf-8", "ignore")
         check("content.coupang_disclosure_unified",
               "쿠팡 파트너스 대가성 문구가 공식 문구로 통일(index.html·app.js·config.js에 옛 문구 없음)",
               official_disclosure in config_js and "이 페이지는 쿠팡 파트너스" not in config_js
               and "이 페이지는 쿠팡 파트너스" not in app_js and "이 페이지는 쿠팡 파트너스" not in html
-              and config_js.count("disclosure:") == 1,
+              and config_js.count("disclosure:") == 2,
               official_disclosure)
         check("config.siteUrl_deploy",
               "config.js siteUrl이 배포 주소(koreansumilim.github.io/baby-benefit-calc/)로 설정됨",
@@ -557,7 +568,19 @@ def main():
                         cpRel: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').getAttribute('rel') : '',
                         cpCta: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').textContent : '',
                         cpDisclosure: document.querySelector('#coupang-disclosure') ? document.querySelector('#coupang-disclosure').textContent : '',
-                        cpHtml: document.getElementById('coupang-banner-slot').innerHTML
+                        cpHtml: document.getElementById('coupang-banner-slot').innerHTML,
+                        cmRect: document.querySelector('.promo-coupang-mid') ? (() => { const r = document.querySelector('.promo-coupang-mid').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        resCardRect: document.getElementById('result-card') ? (() => { const r = document.getElementById('result-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        slotCmHidden: document.getElementById('coupang-mid-slot').hidden,
+                        slotCmState: document.getElementById('coupang-mid-slot').getAttribute('data-slot-state'),
+                        cmTitle: document.querySelector('.promo-coupang-mid .promo-title') ? document.querySelector('.promo-coupang-mid .promo-title').textContent : '',
+                        cmDesc: document.querySelector('.promo-coupang-mid .promo-desc') ? document.querySelector('.promo-coupang-mid .promo-desc').textContent : '',
+                        cmBadge: document.querySelector('.promo-coupang-mid .promo-badge') ? document.querySelector('.promo-coupang-mid .promo-badge').textContent : '',
+                        cmHref: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').getAttribute('href') : '',
+                        cmTarget: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').getAttribute('target') : '',
+                        cmRel: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').getAttribute('rel') : '',
+                        cmCta: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').textContent : '',
+                        cmDisclosure: document.querySelector('#coupang-mid-disclosure') ? document.querySelector('#coupang-mid-disclosure').textContent : ''
                     };
                 }"""
             )
@@ -611,13 +634,29 @@ def main():
             check("slots.default_coupang_active", "기본 설정에서 쿠팡 파트너스 배너 활성: 지정 제목·설명·배지·CTA·단축 링크(_blank/sponsored) + 공식 대가성 문구",
                   seo["slotCpHidden"] is False and seo["slotCpState"] == "active"
                   and seo["cpBadge"] == "쿠팡 파트너스"
-                  and seo["cpTitle"] == "육아맘 필수 준비물 · 아기 물티슈 바로 보기"
-                  and seo["cpDesc"] == "코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템"
-                  and seo["cpHref"] == "https://link.coupang.com/a/jB68aTwTvw"
+                  and seo["cpTitle"] == "목욕 시간이 편해지는 육아템 · 아토팜 탑투토 워시"
+                  and seo["cpDesc"] == "아토팜 탑투토 워시 460ml — 아기 목욕 시간에 부담 없는 순한 세정제"
+                  and seo["cpHref"] == "https://link.coupang.com/a/jB7nvyfiEK"
                   and seo["cpTarget"] == "_blank" and "noopener" in seo["cpRel"] and "sponsored" in seo["cpRel"]
                   and seo["cpCta"] == "쿠팡에서 보기"
                   and seo["cpDisclosure"] == official_disclosure,
                   f"{seo['cpTitle']} · {seo['cpHref']}")
+            check("slots.default_coupang_mid_active", "기본 설정에서 중간 쿠팡 추천 카드 활성(결과 카드 바로 아래): 지정 제목·설명·배지·CTA·단축 링크(_blank/sponsored) + 공식 대가성 문구",
+                  seo["slotCmHidden"] is False and seo["slotCmState"] == "active"
+                  and seo["cmBadge"] == "쿠팡 파트너스"
+                  and seo["cmTitle"] == "육아맘 필수 준비물 · 아기 물티슈 바로 보기"
+                  and seo["cmDesc"] == "코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템"
+                  and seo["cmHref"] == "https://link.coupang.com/a/jB68aTwTvw"
+                  and seo["cmTarget"] == "_blank" and "noopener" in seo["cmRel"] and "sponsored" in seo["cmRel"]
+                  and seo["cmCta"] == "쿠팡에서 보기"
+                  and seo["cmDisclosure"] == official_disclosure,
+                  f"{seo['cmTitle']} · {seo['cmHref']}")
+            check("slots.default_coupang_mid_position", "중간 쿠팡 카드는 결과 카드 바로 아래(result-card bottom ≤ mid top ≤ +40px) · 같은 폭",
+                  seo["resCardRect"] and seo["cmRect"]
+                  and seo["cmRect"]["top"] >= seo["resCardRect"]["bottom"] - 1
+                  and seo["cmRect"]["top"] - seo["resCardRect"]["bottom"] <= 40
+                  and seo["cmRect"]["w"] == seo["resCardRect"]["w"],
+                  f"result bottom={seo['resCardRect']['bottom'] if seo['resCardRect'] else None} / mid={seo['cmRect']}")
 
             # ---- 초기 화면/폼 기본값 ----
             init = page.evaluate(
@@ -1132,6 +1171,7 @@ def main():
                         cpTitle: document.querySelector('.promo-coupang .promo-title') ? document.querySelector('.promo-coupang .promo-title').textContent : '',
                         cpHref: b ? b.getAttribute('href') : '', cpTarget: b ? b.getAttribute('target') : '', cpRel: b ? b.getAttribute('rel') : '',
                         cpDisclosure: document.querySelector('#coupang-disclosure') ? document.querySelector('#coupang-disclosure').textContent : '',
+                        cmHidden: document.querySelector('#coupang-mid-slot').hidden,
                         canonical: document.querySelector('link[rel="canonical"]').getAttribute('href'),
                         ogUrl: document.querySelector('meta[property="og:url"]').getAttribute('content'),
                         ogImage: document.querySelector('meta[property="og:image"]').getAttribute('content'),
@@ -1151,6 +1191,7 @@ def main():
                   and cfg["cpHref"] == "https://link.coupang.com/example" and cfg["cpTarget"] == "_blank" and "sponsored" in cfg["cpRel"]
                   and cfg["cpDisclosure"] == "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
                   cfg["cpDisclosure"][:40] + "…")
+            check("slots.custom_config_mid_off", "coupangMidBanner 미설정 시 중간 슬롯은 숨겨짐", cfg["cmHidden"] is True, f"hidden={cfg['cmHidden']}")
             check("config.siteUrl_meta", "siteUrl 설정 시 canonical·og:url·og:image·JSON-LD url 절대 주소로 반영",
                   cfg["canonical"] == "https://example.github.io/baby-benefit-calc/" and cfg["ogUrl"] == "https://example.github.io/baby-benefit-calc/"
                   and cfg["ogImage"] == "https://example.github.io/baby-benefit-calc/previews/og.png" and cfg["appLdUrl"] == "https://example.github.io/baby-benefit-calc/",
@@ -1241,8 +1282,20 @@ def main():
                   mob_banners and mob_banners["kitBottom"] <= mob_banners["cpTop"] and mob_banners["kitW"] == mob_banners["cpW"]
                   and mob_banners["kitW"] == 360 and mob_banners["kitH"] > 100
                   and mob_banners["kitHref"] == "https://koreansumilim.github.io/ai-income-finder/"
-                  and mob_banners["cpHref"] == "https://link.coupang.com/a/jB68aTwTvw",
+                  and mob_banners["cpHref"] == "https://link.coupang.com/a/jB7nvyfiEK",
                   f"{mob_banners}")
+            mob_mid = pm.evaluate(
+                """() => {
+                    const c = document.querySelector('.promo-coupang-mid');
+                    if (!c) return null;
+                    const r = c.getBoundingClientRect();
+                    return { w: Math.round(r.width), h: Math.round(r.height), href: document.querySelector('#coupang-mid-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth };
+                }"""
+            )
+            check("slots.mobile_coupang_mid", "모바일 390px: 중간 쿠팡 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
+                  mob_mid and mob_mid["w"] <= 390 and mob_mid["h"] > 80
+                  and mob_mid["href"] == "https://link.coupang.com/a/jB68aTwTvw" and mob_mid["overflow"] <= 390,
+                  f"{mob_mid}")
             ctx_m.close()
 
             # ================================================================

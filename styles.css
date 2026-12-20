@@ -1007,6 +1007,35 @@ button { -webkit-tap-highlight-color: transparent; }
 .promo-kit .promo-badge { background: var(--lav-bg); color: var(--lav-ink); }
 .promo-coupang { background: linear-gradient(160deg, #F5FAFF, #EAF3FF); border-color: var(--sky-line); }
 
+/* ---------- 중간 쿠팡 추천 카드 (결과 카드 바로 아래 · 은은한 스카이 블루) ---------- */
+.coupang-mid-slot { margin-top: 14px; }
+.coupang-mid-slot[hidden] { display: none; }
+.promo-mid {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 15px 17px;
+  border-radius: 18px;
+  border: 1px solid var(--sky-line);
+  background: linear-gradient(160deg, #FAFCFF 0%, #F1F7FF 100%);
+  box-shadow: none;
+}
+.promo-mid .promo-badge { padding: 2px 9px; font-size: 11px; }
+.promo-mid .promo-title { margin: 6px 0 3px; font-size: 16px; line-height: 1.4; }
+.promo-mid .promo-desc { font-size: 12.5px; line-height: 1.55; }
+.promo-mid .promo-disclosure { margin-top: 6px; font-size: 11px; line-height: 1.45; }
+.promo-mid .promo-action { display: flex; }
+.promo-mid .promo-action .btn {
+  padding: 9px 14px;
+  font-size: 12.5px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: var(--sky-ink);
+  border: 1px solid var(--sky-line);
+  box-shadow: none;
+}
+.promo-mid .promo-action .btn:hover { background: var(--sky-bg); }
+
 /* ------------------------------ Footer ------------------------------ */
 .site-footer { padding: 30px 0 36px; background: #1E2433; color: #CDD1DC; }
 .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }

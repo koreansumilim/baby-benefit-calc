@@ -463,12 +463,14 @@ def main():
         cm_block = cm_block_m.group(1) if cm_block_m else ""
         official_disclosure = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
         check("config.coupang_mid_active",
-              "config.js coupangMidBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·CTA + 공식 대가성 문구",
+              "config.js coupangMidBanner 라이브 활성(enabled:true) + 지정 kicker·제목·설명·단축 링크·CTA + 공식 대가성 문구",
               bool(cm_block) and "enabled: true" in cm_block
-              and "title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기'" in cm_block
-              and "description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템'" in cm_block
+              and "kicker: '💡 육아 준비물 같이 챙기기'" in cm_block
+              and "title: '출산·육아 준비물, 미리 챙겨 두면 덜 허둥대요'" in cm_block
+              and "description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 10개 — 매일 몇 장씩 쓰는 소모품이라 미리 챙겨 두면 편해요.'" in cm_block
               and "url: 'https://link.coupang.com/a/jB68aTwTvw'" in cm_block
-              and "ctaLabel: '쿠팡에서 보기'" in cm_block
+              and "ctaLabel: '물티슈 살펴보기'" in cm_block
+              and "badge:" not in cm_block
               and ("disclosure: '" + official_disclosure + "'") in cm_block,
               "coupangMidBanner → 물티슈")
         check("config.coupang_active",
@@ -569,17 +571,22 @@ def main():
                         cpCta: document.querySelector('#coupang-cta') ? document.querySelector('#coupang-cta').textContent : '',
                         cpDisclosure: document.querySelector('#coupang-disclosure') ? document.querySelector('#coupang-disclosure').textContent : '',
                         cpHtml: document.getElementById('coupang-banner-slot').innerHTML,
-                        cmRect: document.querySelector('.promo-coupang-mid') ? (() => { const r = document.querySelector('.promo-coupang-mid').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        cmRect: document.querySelector('.tip-pick') ? (() => { const r = document.querySelector('.tip-pick').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        formCardRect: document.querySelector('.form-card') ? (() => { const r = document.querySelector('.form-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
                         resCardRect: document.getElementById('result-card') ? (() => { const r = document.getElementById('result-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
                         slotCmHidden: document.getElementById('coupang-mid-slot').hidden,
                         slotCmState: document.getElementById('coupang-mid-slot').getAttribute('data-slot-state'),
-                        cmTitle: document.querySelector('.promo-coupang-mid .promo-title') ? document.querySelector('.promo-coupang-mid .promo-title').textContent : '',
-                        cmDesc: document.querySelector('.promo-coupang-mid .promo-desc') ? document.querySelector('.promo-coupang-mid .promo-desc').textContent : '',
-                        cmBadge: document.querySelector('.promo-coupang-mid .promo-badge') ? document.querySelector('.promo-coupang-mid .promo-badge').textContent : '',
-                        cmHref: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').getAttribute('href') : '',
-                        cmTarget: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').getAttribute('target') : '',
-                        cmRel: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').getAttribute('rel') : '',
-                        cmCta: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').textContent : '',
+                        cmTag: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').tagName : '',
+                        cmKicker: document.querySelector('.tip-pick .tip-pick-kicker') ? document.querySelector('.tip-pick .tip-pick-kicker').textContent : '',
+                        cmTitle: document.querySelector('.tip-pick .tip-pick-title') ? document.querySelector('.tip-pick .tip-pick-title').textContent : '',
+                        cmDesc: document.querySelector('.tip-pick .tip-pick-desc') ? document.querySelector('.tip-pick .tip-pick-desc').textContent : '',
+                        cmHref: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').getAttribute('href') : '',
+                        cmTarget: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').getAttribute('target') : '',
+                        cmRel: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').getAttribute('rel') : '',
+                        cmCta: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').textContent.trim() : '',
+                        cmPartner: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').textContent.includes('쿠팡 파트너스') : false,
+                        cmBadgeCount: document.querySelectorAll('#coupang-mid-card .promo-badge').length,
+                        cmFootFont: document.querySelector('.tip-pick-foot') ? getComputedStyle(document.querySelector('.tip-pick-foot')).fontSize : '',
                         cmDisclosure: document.querySelector('#coupang-mid-disclosure') ? document.querySelector('#coupang-mid-disclosure').textContent : ''
                     };
                 }"""
@@ -641,22 +648,25 @@ def main():
                   and seo["cpCta"] == "쿠팡에서 보기"
                   and seo["cpDisclosure"] == official_disclosure,
                   f"{seo['cpTitle']} · {seo['cpHref']}")
-            check("slots.default_coupang_mid_active", "기본 설정에서 중간 쿠팡 추천 카드 활성(결과 카드 바로 아래): 지정 제목·설명·배지·CTA·단축 링크(_blank/sponsored) + 공식 대가성 문구",
+            check("slots.default_coupang_mid_active", "기본 설정에서 중간 쿠팡 팁 카드 활성(입력 폼 바로 아래 · 첫 로드부터 노출): 지정 문구·카드 전체 링크(_blank/sponsored) + 공식 대가성 문구 · 11px 조용한 고지",
                   seo["slotCmHidden"] is False and seo["slotCmState"] == "active"
-                  and seo["cmBadge"] == "쿠팡 파트너스"
-                  and seo["cmTitle"] == "육아맘 필수 준비물 · 아기 물티슈 바로 보기"
-                  and seo["cmDesc"] == "코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템"
+                  and seo["cmTag"] == "A"
+                  and seo["cmKicker"] == "💡 육아 준비물 같이 챙기기"
+                  and seo["cmTitle"] == "출산·육아 준비물, 미리 챙겨 두면 덜 허둥대요"
+                  and seo["cmDesc"] == "코멧 퓨어 라이트 아기물티슈 캡형 120매 10개 — 매일 몇 장씩 쓰는 소모품이라 미리 챙겨 두면 편해요."
                   and seo["cmHref"] == "https://link.coupang.com/a/jB68aTwTvw"
                   and seo["cmTarget"] == "_blank" and "noopener" in seo["cmRel"] and "sponsored" in seo["cmRel"]
-                  and seo["cmCta"] == "쿠팡에서 보기"
+                  and seo["cmCta"] == "물티슈 살펴보기 →"
+                  and seo["cmPartner"] is True and seo["cmBadgeCount"] == 0
+                  and seo["cmFootFont"] == "11px"
                   and seo["cmDisclosure"] == official_disclosure,
                   f"{seo['cmTitle']} · {seo['cmHref']}")
-            check("slots.default_coupang_mid_position", "중간 쿠팡 카드는 결과 카드 바로 아래(result-card bottom ≤ mid top ≤ +40px) · 같은 폭",
-                  seo["resCardRect"] and seo["cmRect"]
-                  and seo["cmRect"]["top"] >= seo["resCardRect"]["bottom"] - 1
-                  and seo["cmRect"]["top"] - seo["resCardRect"]["bottom"] <= 40
-                  and seo["cmRect"]["w"] == seo["resCardRect"]["w"],
-                  f"result bottom={seo['resCardRect']['bottom'] if seo['resCardRect'] else None} / mid={seo['cmRect']}")
+            check("slots.default_coupang_mid_position", "중간 쿠팡 팁 카드는 입력 폼 바로 아래(form-card bottom ≤ mid top ≤ +40px) · 같은 폭",
+                  seo["formCardRect"] and seo["cmRect"]
+                  and seo["cmRect"]["top"] >= seo["formCardRect"]["bottom"] - 1
+                  and seo["cmRect"]["top"] - seo["formCardRect"]["bottom"] <= 40
+                  and seo["cmRect"]["w"] == seo["formCardRect"]["w"],
+                  f"form bottom={seo['formCardRect']['bottom'] if seo['formCardRect'] else None} / mid={seo['cmRect']}")
 
             # ---- 초기 화면/폼 기본값 ----
             init = page.evaluate(
@@ -1286,13 +1296,13 @@ def main():
                   f"{mob_banners}")
             mob_mid = pm.evaluate(
                 """() => {
-                    const c = document.querySelector('.promo-coupang-mid');
+                    const c = document.querySelector('.tip-pick');
                     if (!c) return null;
                     const r = c.getBoundingClientRect();
-                    return { w: Math.round(r.width), h: Math.round(r.height), href: document.querySelector('#coupang-mid-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth };
+                    return { w: Math.round(r.width), h: Math.round(r.height), href: document.querySelector('#coupang-mid-card').getAttribute('href'), overflow: document.documentElement.scrollWidth };
                 }"""
             )
-            check("slots.mobile_coupang_mid", "모바일 390px: 중간 쿠팡 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
+            check("slots.mobile_coupang_mid", "모바일 390px: 중간 쿠팡 팁 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
                   mob_mid and mob_mid["w"] <= 390 and mob_mid["h"] > 80
                   and mob_mid["href"] == "https://link.coupang.com/a/jB68aTwTvw" and mob_mid["overflow"] <= 390,
                   f"{mob_mid}")

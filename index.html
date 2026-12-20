@@ -234,6 +234,7 @@
 
         <div class="calc-grid">
           <!-- ------------------------------ FORM ------------------------------ -->
+          <div class="calc-input-col">
           <form id="calc-form" class="form-card" novalidate aria-label="지원금 모의계산 입력">
             <fieldset class="form-step">
               <legend><span class="step-num" aria-hidden="true">1</span>아이 정보</legend>
@@ -390,6 +391,10 @@
             </div>
           </form>
 
+          <!-- 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 사이트 톤의 팁 카드) -->
+          <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
+          </div>
+
           <!-- ------------------------------ RESULT ------------------------------ -->
           <div id="result" class="result-column" aria-live="polite" aria-atomic="false">
             <article class="result-card" id="result-card" data-regime="new">
@@ -506,9 +511,6 @@
                 </ul>
               </div>
             </article>
-
-            <!-- 쿠팡 파트너스 중간 추천 카드 (결과 카드 바로 아래) -->
-            <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
           </div>
         </div>
       </div>

@@ -1149,7 +1149,9 @@
       }
     }
 
-    /* 쿠팡 파트너스 중간 추천 카드 슬롯 (결과 카드 바로 아래) */
+    /* 쿠팡 파트너스 중간 추천 카드 슬롯 (입력 폼 바로 아래 · 첫 로드부터 항상 노출)
+       사이트 팔레트에 맞춘 네이티브 팁 카드 — 카드 전체가 링크이고, 쿠팡 파트너스 고지는
+       카드 하단의 작은 회색 주석으로 조용히 표시한다. */
     var cm = CONFIG.coupangMidBanner || {};
     var cmSlot = document.getElementById('coupang-mid-slot');
     if (cmSlot) {
@@ -1157,17 +1159,13 @@
         cmSlot.hidden = false;
         cmSlot.setAttribute('data-slot-state', 'active');
         cmSlot.innerHTML =
-          '<aside class="promo-card promo-mid promo-coupang-mid" id="coupang-mid-card" aria-label="' + escapeHtml(cm.title || '쿠팡 파트너스 추천') + '">' +
-            '<div class="promo-body">' +
-              '<span class="promo-badge promo-badge-coupang">' + escapeHtml(cm.badge || '쿠팡 파트너스') + '</span>' +
-              '<h3 class="promo-title">' + escapeHtml(cm.title || '') + '</h3>' +
-              '<p class="promo-desc">' + escapeHtml(cm.description || '') + '</p>' +
-              '<p class="promo-disclosure" id="coupang-mid-disclosure">' + escapeHtml(cm.disclosure || '') + '</p>' +
-            '</div>' +
-            '<div class="promo-action">' +
-              '<a class="btn btn-primary" id="coupang-mid-cta" href="' + escapeHtml(cm.url) + '" target="_blank" rel="noopener sponsored">' + escapeHtml(cm.ctaLabel || '쿠팡에서 보기') + '</a>' +
-            '</div>' +
-          '</aside>';
+          '<a class="tip-pick" id="coupang-mid-card" href="' + escapeHtml(cm.url) + '" target="_blank" rel="noopener sponsored">' +
+            (cm.kicker ? '<span class="tip-pick-kicker">' + escapeHtml(cm.kicker) + '</span>' : '') +
+            '<span class="tip-pick-title">' + escapeHtml(cm.title || '') + '</span>' +
+            '<span class="tip-pick-desc">' + escapeHtml(cm.description || '') + '</span>' +
+            '<span class="tip-pick-more" id="coupang-mid-cta">' + escapeHtml(cm.ctaLabel || '자세히 보기') + ' <span aria-hidden="true">→</span></span>' +
+            '<span class="tip-pick-foot"><span class="tip-pick-partner">쿠팡 파트너스</span><span id="coupang-mid-disclosure">' + escapeHtml(cm.disclosure || '') + '</span></span>' +
+          '</a>';
       } else {
         cmSlot.hidden = true;
         cmSlot.setAttribute('data-slot-state', 'off');

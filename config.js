@@ -14,7 +14,8 @@
       - url이 비어 있거나 enabled: false이면 슬롯은 숨김 상태로 유지됩니다.
 
    3) 쿠팡 파트너스 배너 슬롯 — coupangMidBanner(중간) · coupangBanner(하단)
-      - coupangMidBanner — 계산 결과 카드 바로 아래에 노출되는 은은한 추천 카드.
+      - coupangMidBanner — 입력 폼 바로 아래에 첫 로드부터 항상 노출되는 팁 카드
+        (사이트 팔레트에 맞춘 네이티브 카드 · 카드 전체가 링크 · 아래에 조용한 쿠팡 파트너스 고지 문구).
       - coupangBanner — 페이지 하단에 노출되는 육아템 배너.
       - enabled: true + url 입력 시 disclosure(파트너스 고지 문구)와 함께 표시됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
@@ -45,14 +46,13 @@ window.BABY_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 중간 추천 카드 (결과 카드 바로 아래 · 2026-12-20 라이브 활성) */
+  /* 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 네이티브 팁 카드) */
   coupangMidBanner: {
     enabled: true,
-    badge: '쿠팡 파트너스',
-    title: '육아맘 필수 준비물 · 아기 물티슈 바로 보기',
-    description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 × 10팩 — 신생아·육아 가정 필수템',
-    imageUrl: '',
-    ctaLabel: '쿠팡에서 보기',
+    kicker: '💡 육아 준비물 같이 챙기기',
+    title: '출산·육아 준비물, 미리 챙겨 두면 덜 허둥대요',
+    description: '코멧 퓨어 라이트 아기물티슈 캡형 120매 10개 — 매일 몇 장씩 쓰는 소모품이라 미리 챙겨 두면 편해요.',
+    ctaLabel: '물티슈 살펴보기',
     url: 'https://link.coupang.com/a/jB68aTwTvw',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
